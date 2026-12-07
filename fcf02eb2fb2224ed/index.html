@@ -449,6 +449,8 @@ button {font-family:var(--sans);touch-action:manipulation}
 .chapter-art {grid-column:2;place-self:center end;width:100%;max-width:294px;aspect-ratio:4/3;border:1px solid #a9796c;border-radius:6px}
 .chapter-art::before {content:"";position:absolute;inset:0;background:linear-gradient(#172238a6,#17223870),var(--scene-poster) center/cover no-repeat;filter:blur(9px);transform:scale(1.15);pointer-events:none}
 .chapter-art img,.chapter-art .scene-video {z-index:1}
+.chapter-art:has(img[data-img="lincoln"])::before {display:none}
+.chapter-art img[data-img="lincoln"],.chapter-art .scene-video[data-scene="plush"] {object-fit:cover;object-position:center 41%}
 .chapter-head .kicker {overflow-wrap:anywhere}
 .chapter-head .crew-avatar {position:static;flex:none;order:-1;width:34px;height:34px;margin-inline:3px 0;transform:none}
 .kicker {font:700 11px/1.25 var(--mono);letter-spacing:.095em;border:0;border-radius:2px;padding:5px 9px;background:#f6cf78;color:#242737}
