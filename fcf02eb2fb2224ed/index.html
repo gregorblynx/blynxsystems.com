@@ -253,24 +253,6 @@
       .vote .ans{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:30px; color:var(--teal)}
       .vote .ans.cond{color:var(--gold)}
 
-      /* ---------- Checklist ---------- */
-      .check-progress{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px}
-      .check-progress .pct{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:40px; color:var(--red)}
-      .check-track{flex:1 1 200px; height:22px; border:2.5px solid var(--line); border-radius:99px; background:var(--panel2); overflow:hidden}
-      .check-fill{height:100%; background:var(--teal); width:0%; transition:width .3s}
-      .ck-group{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:19px; margin:22px 0 8px}
-      label.ck{
-        display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:2.5px solid var(--line);
-        border-radius:12px; padding:13px 15px; margin-top:9px; cursor:pointer; min-height:52px;
-      }
-      label.ck input{width:24px; height:24px; flex:none; margin-top:1px; accent-color:var(--teal)}
-      label.ck.done{background:var(--panel2)}
-      label.ck.done span{text-decoration:line-through; color:var(--dim)}
-      .btn-reset{
-        background:var(--panel); border:2.5px solid var(--line); border-radius:10px; font-weight:800;
-        padding:10px 18px; box-shadow:var(--shadow-sm); color:var(--ink);
-      }
-
       /* ---------- Bottom controls ---------- */
       .controls{
         position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--bg);
@@ -458,24 +440,27 @@ button {font-family:var(--sans);touch-action:manipulation}
 .cover .chip b {font:800 italic clamp(30px,3vw,45px)/.99 var(--display);color:var(--red);margin-bottom:5px}
 .cover .note {font-size:14px;font-weight:550;margin:0 0 10px}
 .jump-row {gap:8px}
-.jump,.idx-btn,.btn-reset {background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow-sm)}
+.jump,.idx-btn {background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow-sm)}
 .jump {padding:10px 13px;font-size:14px;min-height:43px}
 .cover .jump::after,.idx-btn::after {content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 2px 1px 11px}
-.chapter-head {min-height:158px;padding:18px 18px 18px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,30%);grid-template-rows:auto auto;column-gap:22px;row-gap:10px;align-content:center;margin-bottom:22px}
-.chapter-art {grid-column:2;grid-row:1/3;place-self:center;aspect-ratio:3/2;width:100%;max-width:308px;border:1px solid #a9796c;border-radius:5px}
-.chapter-art:has(img[data-img="lincoln"]) {aspect-ratio:2/3;width:54%;max-width:132px}
-.chapter-head .kicker {grid-column:1;grid-row:1;align-self:end;justify-self:start;max-width:calc(100% - 60px);overflow-wrap:anywhere}
-.chapter-head .crew-avatar {position:static;grid-column:1;grid-row:1;align-self:end;justify-self:end;margin:0 6px 4px 0;width:43px;height:43px}
+.chapter-head {min-height:158px;padding:18px 18px 18px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,30%);gap:clamp(13px,3vw,36px);align-items:center;margin-bottom:22px}
+.chapter-copy {min-width:0}
+.chapter-meta {display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.chapter-art {grid-column:2;place-self:center end;width:100%;max-width:294px;aspect-ratio:4/3;border:1px solid #a9796c;border-radius:6px}
+.chapter-art::before {content:"";position:absolute;inset:0;background:linear-gradient(#172238a6,#17223870),var(--scene-poster) center/cover no-repeat;filter:blur(9px);transform:scale(1.15);pointer-events:none}
+.chapter-art img,.chapter-art .scene-video {z-index:1}
+.chapter-head .kicker {overflow-wrap:anywhere}
+.chapter-head .crew-avatar {position:static;flex:none;order:-1;width:34px;height:34px;margin-inline:3px 0;transform:none}
 .kicker {font:700 11px/1.25 var(--mono);letter-spacing:.095em;border:0;border-radius:2px;padding:5px 9px;background:#f6cf78;color:#242737}
-.slide .chapter-head h2 {grid-column:1;grid-row:2;align-self:start;font:800 italic clamp(32px,4vw,56px)/.98 var(--display);color:var(--cream);margin:0;letter-spacing:-.012em;text-wrap:balance}
+.slide .chapter-head h2 {font:800 italic clamp(32px,4vw,56px)/.98 var(--display);color:var(--cream);margin:0;letter-spacing:-.012em;text-wrap:balance}
 .slide .lede {font-size:clamp(16px,1.4vw,19px);line-height:1.55;max-width:78ch;color:#394554}
-.panel,.stat,.acc,.phase,.pick,.tab,.fact,.mode-btn,.goal,.vote,label.ck,.img-band,.lorcana-zone,.phone-btn,.check-progress {border-width:1px;border-radius:7px}
+.panel,.stat,.acc,.phase,.pick,.tab,.fact,.mode-btn,.goal,.vote,.img-band,.lorcana-zone,.phone-btn {border-width:1px;border-radius:7px}
 .grid {align-items:stretch}
 .grid>.panel+.panel {margin-top:0}
 .panel,.stat,.vote {padding:clamp(16px,2vw,26px)}
 .stat {position:relative;overflow:hidden;border-top:3px solid var(--line);background:linear-gradient(115deg,#fffdf7 60%,#f3eddf)}
 .stat::after {content:"";position:absolute;top:0;right:0;width:48px;height:13px;background:repeating-linear-gradient(-55deg,transparent 0 5px,#26324922 5px 7px);pointer-events:none}
-.bignum,.stat .bignum,.phase .days,.pick .n,.check-progress .pct {font-family:var(--display);font-style:italic;font-weight:800}
+.bignum,.stat .bignum,.phase .days,.pick .n {font-family:var(--display);font-style:italic;font-weight:800}
 .stat .bignum {font-size:clamp(38px,4.8vw,68px)}
 .bignum.gold {color:#895a09}
 .tag,.meta-badge {border:0;border-radius:3px;font:700 11px/1.35 var(--mono);padding:5px 8px;letter-spacing:.055em}
@@ -488,7 +473,7 @@ button {font-family:var(--sans);touch-action:manipulation}
 #modeMeta[aria-pressed="true"] {box-shadow:inset 0 -4px 0 var(--gold)}
 .pick .n {font-size:30px}.tab small,.mode-btn small {margin-top:2px}
 .bar-track,.check-track {height:16px;border:1px solid #b7b8b0;border-radius:3px;background:#eeeade}
-.bar-fill,.check-fill {background-image:repeating-linear-gradient(-55deg,transparent 0 8px,#ffffff1c 8px 11px)}
+.bar-fill {background-image:repeating-linear-gradient(-55deg,transparent 0 8px,#ffffff1c 8px 11px)}
 .bar-row .lab {font-size:14px}.bar-row .val {flex-shrink:0}
 #chartPanel:has(.goal) {border-color:#825519;background:#fff9e9}
 .goal {border:1px dashed #a9843e;background:#fffdf6}.goal:first-of-type {margin-top:14px}
@@ -499,9 +484,6 @@ button {font-family:var(--sans);touch-action:manipulation}
 .phone-screen {border:1px dashed #788276;background:#eef4eb}
 .lorcana-zone {background:radial-gradient(ellipse at 80% 5%,#3e315f,transparent 65%),#201c35}
 .tcard {box-shadow:2px 3px 0 #110f21}
-.check-progress {padding:14px 18px;border:1px solid var(--line);background:var(--panel)}
-.check-progress .pct {line-height:1}
-label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
 .ck-group {border-bottom:2px solid var(--line);padding-bottom:5px}
 .controls {border-top:1px solid #465066;background:var(--night);color:var(--cream)}
 .controls-in {justify-content:space-between;gap:16px;padding-block:9px calc(9px + env(safe-area-inset-bottom))}
@@ -522,7 +504,7 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
 .idx-btn[aria-current="step"] {background:#ffdfa3;border-color:#ffb65c}
 .idx-close {border-width:1px;border-radius:5px}
 @media (hover:hover) {
-  .jump:hover,.idx-btn:hover,.phone-btn:hover,.btn-reset:hover,.pick[aria-pressed="false"]:hover,.tab[aria-selected="false"]:hover,.mode-btn[aria-pressed="false"]:hover {background:#ffedbc;border-color:#765e38}
+  .jump:hover,.idx-btn:hover,.phone-btn:hover,.pick[aria-pressed="false"]:hover,.tab[aria-selected="false"]:hover,.mode-btn[aria-pressed="false"]:hover {background:#ffedbc;border-color:#765e38}
   .btn-indice:hover,.nav-btn:not(.next):hover:enabled {background:#3b4961}
   .nav-btn.next:hover:enabled,.idx-close:hover {background:#ff9f84}
   .dot:hover::after {background:#ffe3ab}
@@ -564,10 +546,9 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   .cover .jump-row {display:grid;grid-template-columns:1fr 1fr}
   .jump {font-size:13px;text-align:left;min-height:46px}
   .cover .jump::after {display:none}
-  .chapter-head {padding:13px 10px 14px 12px;min-height:121px;margin-bottom:16px;grid-template-columns:minmax(0,1fr) minmax(82px,30%);column-gap:11px;row-gap:8px}
-  .chapter-head .kicker {max-width:calc(100% - 38px)}
-  .chapter-head .crew-avatar {width:25px;height:25px;margin:0 5px 3px 0}
-  .chapter-art:has(img[data-img="lincoln"]) {width:76%}
+  .chapter-head {padding:13px 10px 14px 12px;min-height:121px;margin-bottom:16px;grid-template-columns:minmax(0,1fr) minmax(82px,31%);gap:12px}
+  .chapter-meta {gap:8px;margin-bottom:9px}
+  .chapter-head .crew-avatar {width:23px;height:23px;margin-inline:3px 0}
   .slide .chapter-head h2 {font-size:clamp(29px,6.6vw,38px)}
   .kicker {font-size:9px}.idx-btn {min-height:55px}
   .controls-in {gap:6px}.nav-btn {flex:1;font-size:13px;min-height:43px;padding-inline:6px}
@@ -615,6 +596,46 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   .cover-byline {font-size:13px}
 }
 
+
+.search-projection {padding:clamp(13px,3vw,29px)}
+.search-projection h3 {margin:0 0 13px}
+.search-projection .mode-toggle {margin:0 0 14px}
+.search-projection .mode-btn {font-size:clamp(13px,1.35vw,16px);line-height:1.3}
+.search-projection-base {margin:0 0 14px;color:var(--dim);font-size:14px}
+.search-projection-unit {margin:0 0 4px;color:var(--dim);font-size:12px;font-weight:750}
+.search-projection-store:not(:last-child) {padding-bottom:12px;border-bottom:1px solid var(--soft-line);margin-bottom:12px}
+.search-projection-store h4 {margin:0 0 6px;font-size:16px;font-weight:800;color:var(--ink)}
+.search-projection-row,.search-projection-scale {display:grid;grid-template-columns:clamp(78px,18%,140px) minmax(0,1fr) clamp(86px,15%,110px);gap:8px;align-items:center}
+.search-projection-row {margin-bottom:7px;font-size:13px;font-weight:650}
+.search-projection-scale {margin:0 0 5px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.search-projection-scale > div {display:flex;justify-content:space-between}
+.search-projection-track {height:12px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;border-radius:3px}
+.search-projection-fill {width:var(--reach);height:100%;background:var(--night)}
+.search-projection-fill.zero {width:2px}
+.search-projection-target .search-projection-fill {background:repeating-linear-gradient(125deg,var(--coral) 0 6px,#ff987f 6px 9px)}
+.search-projection-number {text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.search-projection-number span {color:var(--dim);font-size:12px}
+.search-projection .note {margin:15px 0 5px}
+.search-projection .source-links {margin-bottom:0}
+@media(prefers-color-scheme:dark) {.search-projection-observed .search-projection-fill {background:#9cb6dd}}
+@media(max-width:410px) {
+  .search-projection-row,.search-projection-scale {grid-template-columns:77px minmax(0,1fr) 83px;gap:6px}
+  .search-projection-row {font-size:12px}
+}
+
+
+.lincoln-composition {display:grid;grid-template-columns:clamp(178px,30%,250px) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,34px);width:min(100%,900px);margin:0 auto 18px;padding:clamp(15px,2.4vw,27px);background:var(--panel);border:1px solid var(--soft-line);border-radius:8px;box-shadow:var(--shadow-sm)}
+.lincoln-composition .img-band {width:min(100%,250px);margin:0 auto}
+.lincoln-context .grid {grid-template-columns:1fr;gap:15px;margin-bottom:15px}
+.lincoln-context .stat {padding:5px 0 5px 13px;border:0;border-inline-start:3px solid var(--coral);border-radius:0;background:none;box-shadow:none}
+.lincoln-context .stat h3 {margin-bottom:4px}
+.lincoln-context .note {margin-top:0}
+.lincoln-context .source-links {margin-bottom:0}
+@media(max-width:610px) {
+  .lincoln-composition {width:100%;grid-template-columns:1fr;gap:18px}
+  .lincoln-composition .img-band {width:min(100%,230px)}
+}
+
     </style>
   </head>
   <body>
@@ -623,7 +644,7 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
         <img class="brand-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="logo" alt="HobbyTown" />
         <div class="brand"><b>HOUSTON</b> · PLAN DE MARKETING</div>
         <div class="spacer"></div>
-        <div class="counter" id="counter">1 / 17</div>
+        <div class="counter" id="counter">1 / 16</div>
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
           <button type="button" id="langEs" aria-pressed="true">ES</button>
           <button type="button" id="langEn" aria-pressed="false">EN</button>
@@ -647,7 +668,7 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   <span class="chip"><b>1</b> sucursal inicial: Spring</span>
   <span class="chip"><b>1</b> evento semanal como prueba</span>
 </div>
-<div class="jump-row"><button class="jump" type="button" data-goto="1">Ver el piloto</button><button class="jump" type="button" data-goto="2">Visibilidad digital</button><button class="jump" type="button" data-goto="5">Cómo lo mediría</button><button class="jump" type="button" data-goto="12">Ver la evidencia</button></div>
+<div class="jump-row"><button class="jump" type="button" data-goto="1">Ver el piloto</button><button class="jump" type="button" data-goto="2">Visibilidad digital</button><button class="jump" type="button" data-goto="5">Cómo lo mediría</button><button class="jump" type="button" data-goto="12">Ver gráfica de Google Maps</button></div>
 </section>
 <section class="slide" data-title="Mi piloto de 30 días en Spring"><div class="chapter-head"><span class="kicker">Propuesta de entrada</span><h2>Mi piloto de 30 días en Spring</h2></div><p class="lede">Tomaría un evento semanal que la tienda ya opere, con fecha, cupo y responsable confirmados. Lo haría fácil de encontrar, entender y visitar.</p><div class="grid c3"><div class="stat"><h3 class="disp">Días 1–14 · Línea base</h3><p class="">Confirmo el evento y los accesos. Registro cómo se anuncia, cuánta gente llega y qué compras se pueden asociar con el proceso actual.</p></div><div class="stat"><h3 class="disp">Días 15–28 · Campaña</h3><p class="">Actualizo el enlace de Google de Spring, publico la ficha del evento y lanzo el video. Pruebo el QR en caja y el registro de compras acordado con Operaciones.</p></div><div class="stat"><h3 class="disp">Días 29–30 · Decisión</h3><p class="">Entrego los resultados y el costo de ejecución. Propongo repetir, ajustar o ampliar según los datos y la capacidad de tienda.</p></div></div><div class="panel"><h3 class="disp">Lo que necesito para arrancar</h3><p class="">Un responsable de tienda, permisos en Google y canales locales, acceso a un reporte de caja y aprobación del evento. Propongo comenzar con canales propios y el horario actual.</p></div></section>
 <section class="slide" data-title="Visibilidad digital primero"><div class="chapter-head"><span class="kicker">Prioridad 1</span><h2>Visibilidad digital primero</h2></div><p class="lede">La mejora empieza por el recorrido de un cliente nuevo. Esto es lo que observé y lo que haría a partir de ahí.</p><div id="probPicks" class="pick-row" role="group" aria-label="Oportunidades de visibilidad"><button class="pick" data-prob="0" aria-pressed="true" type="button">Búsquedas de cartas</button><button class="pick" data-prob="1" aria-pressed="false" type="button">Enlaces y ficha de Google</button><button class="pick" data-prob="2" aria-pressed="false" type="button">Canales sociales</button><button class="pick" data-prob="3" aria-pressed="false" type="button">Reseñas por plataforma</button><button class="pick" data-prob="4" aria-pressed="false" type="button">Horario y eventos</button></div><div id="probDetail" class="panel detail" aria-live="polite"></div><p class="src source-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=HobbyTown+7312+Louetta+Spring" target="_blank" rel="noopener noreferrer">Ficha de Spring</a> · <a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Página oficial</a> · <a href="https://www.lorepage.ink/events/play/stores/65219-hobbytown-unlimited-spring" target="_blank" rel="noopener noreferrer">Calendario de juego</a></p></section>
@@ -668,12 +689,103 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
 <section class="slide" data-title="Pearland · que sea fácil encontrar el próximo evento"><div class="chapter-head"><span class="kicker">Mejora por sucursal</span><h2>Pearland · que sea fácil encontrar el próximo evento</h2></div><p class="lede">Pearland ya tiene página oficial, redes locales y actividad de juego en calendarios públicos. La oportunidad es que el cliente llegue a la próxima fecha confirmada desde esos canales.</p><div class="grid c3"><div class="stat"><h3 class="disp">Contenido local</h3><p class="">Acordaría qué persona mantiene la próxima fecha, las reglas y el enlace en la página de tienda y en las redes.</p></div><div class="stat"><h3 class="disp">Ficha de Google</h3><p class="">Maps muestra «Toy store». Revisaría si la categoría vigente refleja la actividad principal y si proceden categorías adicionales según Google.</p></div><div class="stat"><h3 class="disp">Medición de arranque</h3><p class="">Tomaría una línea base de clics al evento y de asistencia antes de fijar metas locales.</p></div></div><p class="src source-links"><a href="https://www.hobbytown.com/pearland-tx/l204" target="_blank" rel="noopener noreferrer">Página de Pearland</a> · <a href="https://www.instagram.com/hobbytownpearland/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@hobbytownpearland" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="https://lorcanamap.org/shops/60013" target="_blank" rel="noopener noreferrer">Actividad publicada de Lorcana</a> · <a href="https://support.google.com/business/answer/7249669" target="_blank" rel="noopener noreferrer">Categorías de Google</a></p></section>
 <section class="slide" data-title="Hoja de ruta · 30 / 60 / 90"><div class="chapter-head"><span class="kicker">Implementación por etapas</span><h2>Hoja de ruta · 30 / 60 / 90</h2></div><p class="lede">Cada etapa termina con una decisión. La expansión depende de la evidencia y de la capacidad del equipo local.</p><div class="grid c3"><button class="phase sel" type="button" data-phase><span class="days">30 días</span><span class="disp phase-title">Probar en Spring</span><p class="">Confirmar el evento, levantar la línea base, lanzar la campaña y entregar un informe con decisión.</p></button><button class="phase" type="button" data-phase><span class="days">60 días</span><span class="disp phase-title">Repetir con un segundo evento</span><p class="">Con lo aprendido en Spring, ajustar el formato. Proponer una réplica en otra sucursal o una prueba de horario según demanda y capacidad.</p></button><button class="phase" type="button" data-phase><span class="days">90 días</span><span class="disp phase-title">Decidir qué escalar</span><p class="">Si el equipo puede sostener el trabajo y los resultados lo justifican, documentar el proceso, responsables y costo por tienda.</p></button></div><div class="panel"><h3 class="disp">Cómo aprovecharlo en nuevas aperturas</h3><p class="">El briefing prevé iniciar el geomarketing aproximadamente 90 días antes de abrir. Dejaría un formato reutilizable de ficha, página, calendario y medición que el equipo de aperturas pueda incorporar.</p></div></section>
 <section class="slide" data-title="Cómo lo operaría cada semana"><div class="chapter-head"><span class="kicker">Responsables y ejecución</span><h2>Cómo lo operaría cada semana</h2></div><p class="lede">Yo me haría responsable del calendario, la calidad de lo publicado y el informe. Cada sucursal validaría los detalles que cambian en tienda.</p><div class="grid c3"><div class="stat"><h3 class="disp">Marketing · Publicación</h3><p class="">Mantener el calendario, actualizar los enlaces, producir el video y revisar búsquedas, clics y reseñas.</p></div><div class="stat"><h3 class="disp">Tienda y Eventos · Ejecución</h3><p class="">Confirmar hora, reglas, cupo y disponibilidad. Nombrar a quien recibe a los asistentes y prepara el registro.</p></div><div class="stat"><h3 class="disp">Operaciones y Finanzas · Validación</h3><p class="">Aprobar la captura en caja, validar el costo directo y marcar qué ingresos y margen se pueden sostener con los datos disponibles.</p></div></div><div class="panel"><h3 class="disp">Un calendario compartido</h3><p class="">Una revisión breve por semana deja prevista la siguiente campaña y asigna quién corrige cualquier discrepancia entre Maps, web, redes y tienda.</p></div></section>
-<section class="slide" data-title="Evidencia · búsquedas sin marca"><div class="chapter-head"><span class="kicker">Muestra inicial · 5 dic 2026</span><h2>Evidencia · búsquedas sin marca</h2></div><p class="lede">La muestra del estudio externo usó 23 consultas sin la marca por zona. De 69 consultas, 67 tuvieron resultados observables en Google Maps.</p><div class="panel"><h3 class="disp">Presencia entre los primeros cinco resultados de Maps</h3><div class="bar-row"><div class="lab"><span>Spring</span><span class="val">12 / 23</span></div><div class="bar-track"><div class="bar-fill " data-w="52"></div></div></div><div class="bar-row"><div class="lab"><span>Shenandoah</span><span class="val">17 / 22</span></div><div class="bar-track"><div class="bar-fill " data-w="77"></div></div></div><div class="bar-row"><div class="lab"><span>Pearland</span><span class="val">16 / 22</span></div><div class="bar-track"><div class="bar-fill " data-w="73"></div></div></div></div><div class="panel"><h3 class="disp">Dónde enfocaría la primera prueba</h3><p class="">Spring entró al top 5 en 10 de 11 búsquedas de hobby, RC, modelos y juguetes, y en 0 de 6 búsquedas de juegos de cartas coleccionables (TCG). Esa diferencia justifica probar una página local de evento de cartas si la tienda confirma el formato.</p></div><p class="note">Las barras muestran la proporción sobre consultas observables en cada zona. La muestra se tomó con punto y zoom fijos. Repetiría las mismas condiciones durante el piloto.</p></section>
-<section class="slide" data-title="Lincoln · un formato que adaptaría"><div class="chapter-head"><span class="kicker">Referencia de contenido</span><h2>Lincoln · un formato que adaptaría</h2></div><p class="lede">HobbyTown Lincoln usa su cuenta local para mostrar productos en videos cortos. Es una referencia concreta para probar el formato en Houston.</p><div class="img-band"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="lincoln" alt="Ilustración anime de empleados de una tienda de hobbies grabando un video corto con aro de luz, mostrando un peluche recién repuesto" /></div><div class="grid c2"><div class="stat"><h3 class="disp">Qué tomaría del ejemplo</h3><p class="">Una persona de tienda muestra algo en acción. Para Houston, la invitación termina con fecha, lugar y cómo participar en el evento.</p></div><div class="stat"><h3 class="disp">Qué mediría en Houston</h3><p class="">Clics al evento, llegadas registradas y compras asociables. Los datos de Lincoln sirven para describir su alcance público.</p></div></div><p class="note">En la revisión del 6 de diciembre, el perfil de TikTok de Lincoln mostraba 15.6 mil seguidores y 1 millón de Me gusta acumulados, cifras redondeadas por la plataforma.</p><p class="src source-links"><a href="https://www.tiktok.com/@hobbytown_lincoln" target="_blank" rel="noopener noreferrer">TikTok de Lincoln</a> · <a href="https://www.tiktok.com/@hobbytown_lincoln/video/7608686821769284894" target="_blank" rel="noopener noreferrer">Ejemplo de video</a></p></section>
+<section class="slide" data-title="Google Maps · Visibilidad a 90 días"><div class="chapter-head"><span class="kicker">Muestra inicial · 5 dic 2026</span><h2>Google Maps · Visibilidad a 90 días</h2></div><p class="lede">Así aparecieron las tres sucursales en Google Maps el 5 de diciembre de 2026. La gráfica compara esa muestra con una meta de trabajo a 90 días.</p><div class="panel search-projection" id="search-projection">
+      <h3 class="disp">Presencia entre los primeros cinco resultados</h3>
+      <div class="mode-toggle" role="group" aria-label="Tipo de búsqueda">
+        <button class="mode-btn" type="button" data-projection="cards" aria-pressed="true" aria-controls="search-projection-cards">Cartas coleccionables</button>
+        <button class="mode-btn" type="button" data-projection="all" aria-pressed="false" aria-controls="search-projection-all">Todas las búsquedas sin marca</button>
+      </div>
+      <div class="search-projection-view" id="search-projection-cards">
+      <p class="search-projection-base">Seis búsquedas de cartas por sucursal. La meta suma dos apariciones para Spring y una para cada una de las otras dos tiendas.</p>
+      <p class="search-projection-unit">Proporción de búsquedas en el top 5</p>
+      <div class="search-projection-scale" aria-hidden="true"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span></span></div>
+      <div class="search-projection-store">
+        <h4>Spring</h4>
+        <div class="search-projection-row search-projection-observed">
+      <span>Medido</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill zero" style="--reach:0.00000000%"></div></div>
+      <span class="search-projection-number"><b>0%</b> <span>· 0/6</span></span>
+    </div>
+        <div class="search-projection-row search-projection-target">
+      <span>Meta · 90 días</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:33.33333333%"></div></div>
+      <span class="search-projection-number"><b>33%</b> <span>· 2/6</span></span>
+    </div>
+      </div><div class="search-projection-store">
+        <h4>Shenandoah</h4>
+        <div class="search-projection-row search-projection-observed">
+      <span>Medido</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:50.00000000%"></div></div>
+      <span class="search-projection-number"><b>50%</b> <span>· 3/6</span></span>
+    </div>
+        <div class="search-projection-row search-projection-target">
+      <span>Meta · 90 días</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:66.66666667%"></div></div>
+      <span class="search-projection-number"><b>67%</b> <span>· 4/6</span></span>
+    </div>
+      </div><div class="search-projection-store">
+        <h4>Pearland</h4>
+        <div class="search-projection-row search-projection-observed">
+      <span>Medido</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:50.00000000%"></div></div>
+      <span class="search-projection-number"><b>50%</b> <span>· 3/6</span></span>
+    </div>
+        <div class="search-projection-row search-projection-target">
+      <span>Meta · 90 días</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:66.66666667%"></div></div>
+      <span class="search-projection-number"><b>67%</b> <span>· 4/6</span></span>
+    </div>
+      </div>
+    </div>
+      <div class="search-projection-view" id="search-projection-all" hidden>
+      <p class="search-projection-base">67 de 69 consultas fueron comparables. El escenario aplica las mejoras de cartas y mantiene estables las demás búsquedas.</p>
+      <p class="search-projection-unit">Proporción de búsquedas en el top 5</p>
+      <div class="search-projection-scale" aria-hidden="true"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span></span></div>
+      <div class="search-projection-store">
+        <h4>Spring</h4>
+        <div class="search-projection-row search-projection-observed">
+      <span>Medido</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:52.17391304%"></div></div>
+      <span class="search-projection-number"><b>52%</b> <span>· 12/23</span></span>
+    </div>
+        <div class="search-projection-row search-projection-target">
+      <span>Meta · 90 días</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:60.86956522%"></div></div>
+      <span class="search-projection-number"><b>61%</b> <span>· 14/23</span></span>
+    </div>
+      </div><div class="search-projection-store">
+        <h4>Shenandoah</h4>
+        <div class="search-projection-row search-projection-observed">
+      <span>Medido</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:77.27272727%"></div></div>
+      <span class="search-projection-number"><b>77%</b> <span>· 17/22</span></span>
+    </div>
+        <div class="search-projection-row search-projection-target">
+      <span>Meta · 90 días</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:81.81818182%"></div></div>
+      <span class="search-projection-number"><b>82%</b> <span>· 18/22</span></span>
+    </div>
+      </div><div class="search-projection-store">
+        <h4>Pearland</h4>
+        <div class="search-projection-row search-projection-observed">
+      <span>Medido</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:72.72727273%"></div></div>
+      <span class="search-projection-number"><b>73%</b> <span>· 16/22</span></span>
+    </div>
+        <div class="search-projection-row search-projection-target">
+      <span>Meta · 90 días</span>
+      <div class="search-projection-track" aria-hidden="true"><div class="search-projection-fill" style="--reach:77.27272727%"></div></div>
+      <span class="search-projection-number"><b>77%</b> <span>· 17/22</span></span>
+    </div>
+      </div>
+    </div>
+      <p class="note">La muestra se tomó con punto y zoom fijos. Repetiría las consultas desde varios puntos de cada zona y revisaría las primeras cuatro semanas antes de afinar las metas.</p>
+      <p class="src source-links"><a href="https://drive.google.com/file/d/1SsnsWyabQBQxFQLJZ7l5_15TbE5L8F30/view" target="_blank" rel="noopener noreferrer">Registro de búsquedas del 5 de diciembre</a></p>
+    </div><div class="panel"><h3 class="disp">Dónde enfocaría la primera prueba</h3><p class="">Spring entró al top 5 en 10 de 11 búsquedas de hobby, RC, modelos y juguetes, y en 0 de 6 búsquedas de juegos de cartas coleccionables (TCG). Esa diferencia justifica probar una página local de evento de cartas si la tienda confirma el formato.</p></div></section>
+<section class="slide" data-title="Lincoln · un formato que adaptaría"><div class="chapter-head"><span class="kicker">Referencia de contenido</span><h2>Lincoln · un formato que adaptaría</h2></div><p class="lede">HobbyTown Lincoln usa su cuenta local para mostrar productos en videos cortos. Es una referencia concreta para probar el formato en Houston.</p><div class="lincoln-composition"><div class="img-band"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="lincoln" alt="Ilustración anime de empleados de una tienda de hobbies grabando un video corto con aro de luz, mostrando un peluche recién repuesto" /></div><div class="lincoln-context"><div class="grid c2"><div class="stat"><h3 class="disp">Qué tomaría del ejemplo</h3><p class="">Una persona de tienda muestra algo en acción. Para Houston, la invitación termina con fecha, lugar y cómo participar en el evento.</p></div><div class="stat"><h3 class="disp">Qué mediría en Houston</h3><p class="">Clics al evento, llegadas registradas y compras asociables. Los datos de Lincoln sirven para describir su alcance público.</p></div></div><p class="note">En la revisión del 6 de diciembre, el perfil de TikTok de Lincoln mostraba 15.6 mil seguidores y 1 millón de Me gusta acumulados, cifras redondeadas por la plataforma.</p><p class="src source-links"><a href="https://www.tiktok.com/@hobbytown_lincoln" target="_blank" rel="noopener noreferrer">TikTok de Lincoln</a> · <a href="https://www.tiktok.com/@hobbytown_lincoln/video/7608686821769284894" target="_blank" rel="noopener noreferrer">Ejemplo de video</a></p></div></div></section>
 <section class="slide" data-title="Las tres tiendas · hoy y después"><div class="chapter-head"><span class="kicker">Referencia por sucursal</span><h2>Las tres tiendas · hoy y después</h2></div><p class="lede">Las tres sucursales tienen Instagram, Facebook y TikTok. Aquí se pueden consultar los perfiles y los datos públicos verificados el 6 de diciembre de 2026.</p><div class="tabs" role="group" aria-label="Tiendas"><button class="tab" type="button" data-store="spring" aria-selected="true">Spring<small>L200</small></button><button class="tab" type="button" data-store="shenandoah" aria-selected="false">Shenandoah<small>L202</small></button><button class="tab" type="button" data-store="pearland" aria-selected="false">Pearland<small>L204</small></button></div><div class="panel tabpane on" data-pane="spring"><h3 class="disp">Spring · L200</h3><div class="facts"><div class="fact"><b>Dirección</b>7312 Louetta Rd, Suite B120, Spring, TX 77379</div><div class="fact"><b>Teléfono</b>(832) 843-3730</div><div class="fact"><b>Horario publicado</b>10:00–19:00 · todos los días</div><div class="fact"><b>Google Maps</b>4,4 ★ · 73 reseñas</div><div class="fact"><b>Yelp</b>2,8 ★ · 6 reseñas</div></div><p class="src source-links"><a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Página oficial</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=HobbyTown+7312+Louetta+Spring" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.instagram.com/hobbytownspring/" target="_blank" rel="noopener noreferrer">Instagram @hobbytownspring</a> · <a href="https://www.facebook.com/hobbytownspring/" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@hobbytownspring" target="_blank" rel="noopener noreferrer">TikTok @@hobbytownspring</a></p><p class="note">Instagram propio @hobbytownspring: 580 seguidores. El contenido hoy es de ofertas tipo flyer — la oportunidad es video corto con caras de la tienda y eventos, modelo Lincoln.</p></div><div class="panel tabpane" data-pane="shenandoah"><h3 class="disp">Shenandoah · L202</h3><div class="facts"><div class="fact"><b>Dirección</b>19075 I-45 S, Suite 121E, Shenandoah, TX 77385</div><div class="fact"><b>Teléfono</b>(936) 202-1107</div><div class="fact"><b>Horario publicado</b>10:00–19:00 · todos los días</div><div class="fact"><b>Google Maps</b>4,8 ★ · 62 reseñas</div><div class="fact"><b>Yelp</b>3,0 ★ · 2 reseñas</div></div><p class="src source-links"><a href="https://www.hobbytown.com/shenandoah-tx/l202" target="_blank" rel="noopener noreferrer">Página oficial</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=HobbyTown+19075+Shenandoah" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.instagram.com/hobbytownshenandoah/" target="_blank" rel="noopener noreferrer">Instagram @hobbytownshenandoah</a> · <a href="https://www.facebook.com/hobbytownshenandoahtx/" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@hobbytownshenandoah" target="_blank" rel="noopener noreferrer">TikTok @@hobbytownshenandoah</a></p></div><div class="panel tabpane" data-pane="pearland"><h3 class="disp">Pearland · L204</h3><div class="facts"><div class="fact"><b>Dirección</b>2730 Smith Ranch Rd, Suite 102, Pearland, TX 77584</div><div class="fact"><b>Teléfono</b>(832) 230-0005</div><div class="fact"><b>Horario publicado</b>10:00–19:00 · todos los días</div><div class="fact"><b>Google Maps</b>4,6 ★ · 56 reseñas</div><div class="fact"><b>Yelp</b>Sin reseñas visibles en la revisión</div></div><p class="src source-links"><a href="https://www.hobbytown.com/pearland-tx/l204" target="_blank" rel="noopener noreferrer">Página oficial</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=HobbyTown+2730+Smith+Ranch+Road+Pearland" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.instagram.com/hobbytownpearland/" target="_blank" rel="noopener noreferrer">Instagram @hobbytownpearland</a> · <a href="https://www.facebook.com/hobbytownpearland/" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@hobbytownpearland" target="_blank" rel="noopener noreferrer">TikTok @@hobbytownpearland</a></p><p class="note">Yelp: 0 reseñas. A menos de 1,8 km, la competencia sí aparece: Montag's 4,9★ con 438 reseñas y SpudsTCG 4,5★ con 434.</p></div><p class="note">Las reseñas de Google Maps y Yelp corresponden a sus respectivas plataformas. Los conteos pueden cambiar.</p><div class="chart-block"><h3 class="disp">Gráficas y metas por tienda</h3><div class="tabs" role="group" aria-label="Tienda para gráficas"><button class="tab chart-tab" type="button" data-cstore="spring" aria-selected="true">Spring<small>L200</small></button><button class="tab chart-tab" type="button" data-cstore="shenandoah" aria-selected="false">Shenandoah<small>L202</small></button><button class="tab chart-tab" type="button" data-cstore="pearland" aria-selected="false">Pearland<small>L204</small></button></div><div class="mode-toggle">
 <button class="mode-btn" type="button" id="modeHoy" aria-pressed="true">HOY<small>Datos del 6 dic 2026</small></button>
 <button class="mode-btn" type="button" id="modeMeta" aria-pressed="false">DESPUÉS<small>Metas del plan</small></button></div><div class="panel" id="chartPanel" aria-live="polite"></div></div></section>
-<section class="slide" data-title="Checklist de preparación · 35 ítems"><div class="chapter-head"><span class="kicker">Preparación para la entrevista</span><h2>Checklist de preparación · 35 ítems</h2></div><p class="lede">Marca cada punto a medida que lo repases. El avance se calcula en esta sesión.</p><div class="check-progress"><span class="pct" id="ckPct">0%</span><div class="check-track"><div class="check-fill" id="ckFill"></div></div><span id="ckCount" style="font-weight:800">0 / 35</span><button class="btn-reset" type="button" id="ckReset">Reiniciar</button></div><div id="ckList"></div></section>
 <section class="slide" data-title="La decisión · autorizar 30 días en Spring"><div class="chapter-head"><span class="kicker">Gregor Silva · Propuesta de entrada</span><h2>La decisión · autorizar 30 días en Spring</h2></div><p class="lede">Déjenme tomar un evento existente, hacerlo fácil de encontrar y medir cuántas personas pasan de verlo a asistir y, cuando se pueda verificar, a comprar.</p><div class="grid c2"><div class="stat"><h3 class="disp">Autorización</h3><p class="">Un evento, una sucursal y una persona de tienda asignada. Acceso a los canales locales y al reporte acordado con caja.</p></div><div class="stat"><h3 class="disp">Mi entrega en el día 30</h3><p class="">Un informe de una página con lo medido, el costo y mi recomendación de repetir, ajustar o ampliar.</p></div></div><div class="acc"><button class="acc-head" type="button" aria-expanded="false"><span>Fuentes y alcance</span><span class="chev" aria-hidden="true">▾</span></button><div class="acc-body"><p class="">Las observaciones públicas se contrastaron con fichas, perfiles y calendarios consultados el 5–6 de diciembre.</p><p class="">Ventas, margen, disponibilidad y asistencia requieren validación de la empresa. Las metas del plan se revisan tras la línea base.</p><p class="src source-links"><a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Spring</a> · <a href="https://www.hobbytown.com/shenandoah-tx/l202" target="_blank" rel="noopener noreferrer">Shenandoah</a> · <a href="https://www.hobbytown.com/pearland-tx/l204" target="_blank" rel="noopener noreferrer">Pearland</a> · <a href="https://www.ravensburger.us/en-US/discover/into-the-inkdark" target="_blank" rel="noopener noreferrer">Ravensburger</a></p></div></div><div class="jump-row"><button class="jump" type="button" data-goto="1">Volver al piloto</button><button class="jump" type="button" data-goto="12">Ver búsquedas</button><button class="jump" type="button" data-goto="14">Consultar sucursales</button></div></section>
     </main>
 
@@ -766,10 +878,9 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   "Pearland · make the next event easy to find",
   "Roadmap · 30 / 60 / 90",
   "How I would run it each week",
-  "Evidence · unbranded searches",
+  "Google Maps · 90-day visibility",
   "Lincoln · a format I would adapt",
   "The three stores · today and after",
-  "Preparation checklist · 35 items",
   "The decision · approve 30 days in Spring"
 ];
       function buildIndex() {
@@ -1117,196 +1228,23 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
         b.addEventListener("click", function () { nfcKey = b.getAttribute("data-nfc"); renderNfc(); });
       });
 
-      /* ============ Checklist (35 ítems, avance en la sesión) ============ */
-      var CK = [
-  [
-    "La propuesta",
-    [
-      "Resumir mi aporte en una frase",
-      "Explicar por qué empezar con visibilidad digital",
-      "Identificar un evento semanal viable en Spring",
-      "Precisar qué acceso necesito para empezar",
-      "Explicar qué decisión entregaría en 30 días"
-    ]
-  ],
-  [
-    "Verificación pública",
-    [
-      "Abrir las páginas oficiales de las tres tiendas",
-      "Verificar Instagram, Facebook y TikTok de cada sucursal",
-      "Comprobar el destino del enlace de Maps de Spring",
-      "Leer por separado las reseñas de Google y Yelp",
-      "Explicar la fecha y el alcance de la muestra de búsquedas"
-    ]
-  ],
-  [
-    "Campaña de eventos",
-    [
-      "Confirmar fecha, hora, cupo, costo y persona responsable",
-      "Mostrar el flujo de la página del evento",
-      "Describir el video y un mensaje para principiantes",
-      "Tener listo el plan de recordatorios y enlaces",
-      "Confirmar las reglas de grabación y el siguiente evento"
-    ]
-  ],
-  [
-    "QR y reseñas",
-    [
-      "Probar la demo de reseñas y eventos en el teléfono",
-      "Explicar la invitación neutral y sin incentivo",
-      "Confirmar que el QR lleva a la sucursal correcta",
-      "Distinguir escaneos, clics y reseñas nuevas",
-      "Validar el proceso aprobado para avisos voluntarios"
-    ]
-  ],
-  [
-    "Medición y decisión",
-    [
-      "Definir la comparación de asistencia entre sesiones",
-      "Confirmar el identificador de venta con Operaciones",
-      "Identificar los costos que validará Finanzas",
-      "Registrar cambios de capacidad, promociones y fechas",
-      "Fijar la regla de éxito tras cerrar la línea base"
-    ]
-  ],
-  [
-    "Expansión por sucursal",
-    [
-      "Explicar la condición para evaluar una franja nocturna",
-      "Revisar el calendario local de Lorcana y el anuncio oficial",
-      "Validar las categorías de Pearland con la actividad real",
-      "Plantear las decisiones de 60 y 90 días",
-      "Explicar cómo documentaría el formato para aperturas"
-    ]
-  ],
-  [
-    "Conversación con liderazgo",
-    [
-      "Vincular la propuesta con las prioridades 2027",
-      "Identificar a los responsables de Marketing, Eventos y tienda",
-      "Pedir acceso a datos de caja y al calendario local",
-      "Acordar el plazo, los límites del piloto y la revisión del día 30",
-      "Cerrar con la decisión que quiero que tome el CEO"
-    ]
-  ]
-];
-      var CK_EN = [
-  [
-    "The proposal",
-    [
-      "Sum up my contribution in one sentence",
-      "Explain why to start with local visibility",
-      "Identify a viable weekly event in Spring",
-      "State what access I need to start",
-      "Explain the decision I would deliver in 30 days"
-    ]
-  ],
-  [
-    "Public verification",
-    [
-      "Open the three official store pages",
-      "Verify Instagram, Facebook and TikTok for each store",
-      "Check the destination of the Spring Maps link",
-      "Read Google and Yelp review figures separately",
-      "Explain the date and scope of the search sample"
-    ]
-  ],
-  [
-    "Event campaign",
-    [
-      "Confirm date, time, capacity, cost and owner",
-      "Show the event-page flow",
-      "Describe the video and a beginner-friendly message",
-      "Prepare the reminder and link plan",
-      "Confirm filming rules and the next event"
-    ]
-  ],
-  [
-    "QR and reviews",
-    [
-      "Test the reviews and events demo on a phone",
-      "Explain the neutral, non-incentivized invitation",
-      "Confirm that the QR routes to the right store",
-      "Distinguish scans, clicks and new reviews",
-      "Validate the approved opt-in workflow"
-    ]
-  ],
-  [
-    "Measurement and decision",
-    [
-      "Define how attendance will be compared across sessions",
-      "Confirm the sales identifier with Operations",
-      "Identify the costs Finance will validate",
-      "Log capacity, promotion and date changes",
-      "Set the success rule after closing the baseline"
-    ]
-  ],
-  [
-    "Store-by-store expansion",
-    [
-      "Explain when to consider a later session",
-      "Review the local Lorcana calendar and official release announcement",
-      "Validate Pearland categories against actual activities",
-      "Outline the 60- and 90-day decisions",
-      "Explain how I would document the format for openings"
-    ]
-  ],
-  [
-    "Leadership conversation",
-    [
-      "Connect the proposal to 2027 priorities",
-      "Identify the owners in Marketing, Events and the store",
-      "Request access to checkout data and the local calendar",
-      "Agree on timing, scope and the day-30 review",
-      "Close with the decision I want the CEO to make"
-    ]
-  ]
-];
-      var ckList = document.getElementById("ckList");
-      var totalCk = 0;
-      var ckState = [];
-      var ckPct = document.getElementById("ckPct"), ckFill = document.getElementById("ckFill"), ckCount = document.getElementById("ckCount");
-      function updateCk() {
-        var done = 0;
-        ckState.forEach(function (s) { if (s) done++; });
-        var pct = totalCk ? Math.round(done / totalCk * 100) : 0;
-        ckPct.textContent = pct + "%";
-        ckFill.style.width = pct + "%";
-        ckCount.textContent = done + " / " + totalCk;
-      }
-      function buildCk() {
-        var data = LANG === "en" ? CK_EN : CK;
-        ckList.innerHTML = "";
-        totalCk = 0;
-        var idx = 0;
-        data.forEach(function (g) {
-          var h = document.createElement("h3");
-          h.className = "ck-group"; h.textContent = g[0];
-          ckList.appendChild(h);
-          g[1].forEach(function (label) {
-            var myIdx = idx; idx++; totalCk++;
-            if (ckState.length < totalCk) ckState.push(false);
-            var lab = document.createElement("label");
-            lab.className = "ck" + (ckState[myIdx] ? " done" : "");
-            var inp = document.createElement("input");
-            inp.type = "checkbox"; inp.className = "ck-box"; inp.checked = !!ckState[myIdx];
-            var sp = document.createElement("span"); sp.textContent = label;
-            inp.addEventListener("change", function () { ckState[myIdx] = inp.checked; lab.classList.toggle("done", inp.checked); updateCk(); });
-            lab.appendChild(inp); lab.appendChild(sp);
-            ckList.appendChild(lab);
-          });
-        });
-        updateCk();
-      }
-      document.getElementById("ckReset").addEventListener("click", function () {
-        ckState = ckState.map(function () { return false; });
-        buildCk();
-      });
-      buildCk();
-
       /* ============ Traducción ES → EN (contenido estático) ============ */
       function norm(s) { return s.replace(/\s+/g, " ").trim(); }
       var I18N = {
+  "Google Maps · Visibilidad a 90 días": "Google Maps · 90-day visibility",
+  "Ver gráfica de Google Maps": "See the Google Maps chart",
+  "Así aparecieron las tres sucursales en Google Maps el 5 de diciembre de 2026. La gráfica compara esa muestra con una meta de trabajo a 90 días.": "Here is how the three stores appeared in Google Maps on December 5, 2026. The chart compares that sample with a proposed 90-day target.",
+  "Presencia entre los primeros cinco resultados": "Appearances among the top five results",
+  "Tipo de búsqueda": "Search type",
+  "Cartas coleccionables": "Trading cards",
+  "Todas las búsquedas sin marca": "All unbranded searches",
+  "Medido": "Observed",
+  "Meta · 90 días": "Target · 90 days",
+  "Proporción de búsquedas en el top 5": "Share of searches in the top five",
+  "Seis búsquedas de cartas por sucursal. La meta suma dos apariciones para Spring y una para cada una de las otras dos tiendas.": "Six card searches per store. The target adds two appearances for Spring and one for each of the other two stores.",
+  "67 de 69 consultas fueron comparables. El escenario aplica las mejoras de cartas y mantiene estables las demás búsquedas.": "67 of 69 searches were comparable. This scenario applies the improvements in card searches and keeps the other searches stable.",
+  "La muestra se tomó con punto y zoom fijos. Repetiría las consultas desde varios puntos de cada zona y revisaría las primeras cuatro semanas antes de afinar las metas.": "The sample used a fixed point and zoom. I would repeat the searches from several locations in each area and review the first four weeks before refining the targets.",
+  "Registro de búsquedas del 5 de diciembre": "December 5 search log",
   "· PLAN DE MARKETING": "· MARKETING PLAN",
   "☰ Índice": "☰ Index",
   "Índice": "Index",
@@ -1314,7 +1252,6 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   "Cerrar índice": "Close index",
   "◀ Anterior": "◀ Previous",
   "Siguiente ▶": "Next ▶",
-  "Reiniciar": "Reset",
   "Índice de la presentación": "Presentation index",
   "Controles de presentación": "Presentation controls",
   "Logo oficial de HobbyTown": "Official HobbyTown logo",
@@ -1506,9 +1443,6 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   "Referencia por sucursal": "Store reference",
   "Las tres tiendas · hoy y después": "The three stores · today and after",
   "Las tres sucursales tienen Instagram, Facebook y TikTok. Aquí se pueden consultar los perfiles y los datos públicos verificados el 6 de diciembre de 2026.": "All three stores have Instagram, Facebook and TikTok accounts. Their profiles and public figures checked on December 6, 2026 are linked here.",
-  "Preparación para la entrevista": "Interview preparation",
-  "Checklist de preparación · 35 ítems": "Preparation checklist · 35 items",
-  "Marca cada punto a medida que lo repases. El avance se calcula en esta sesión.": "Check each item as you review it. Progress is tracked in this session.",
   "Autorización": "Approval",
   "Un evento, una sucursal y una persona de tienda asignada. Acceso a los canales locales y al reporte acordado con caja.": "One event, one location and one named store lead. Access to local channels and the agreed checkout report.",
   "Mi entrega en el día 30": "My day-30 deliverable",
@@ -1523,7 +1457,7 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
   "La decisión · autorizar 30 días en Spring": "The decision · approve 30 days in Spring",
   "Déjenme tomar un evento existente, hacerlo fácil de encontrar y medir cuántas personas pasan de verlo a asistir y, cuando se pueda verificar, a comprar.": "Let me take one existing event, make it easy to find and measure how many people go from seeing it to attending and, where verifiable, buying."
 };
-      var SKIP_IDS = { probDetail: 1, chartPanel: 1, ckList: 1, idxGrid: 1, nfcScreen: 1 };
+      var SKIP_IDS = { probDetail: 1, chartPanel: 1, idxGrid: 1, nfcScreen: 1 };
       function inSkip(el) { while (el) { if (el.id && SKIP_IDS[el.id]) return true; el = el.parentElement; } return false; }
       var origText = new WeakMap();
       function staticTextNodes() {
@@ -1583,13 +1517,25 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
         buildIndex();
         showProblem(currentProb);
         renderChart();
-        buildCk();
         renderNfc();
       }
       document.getElementById("langEs").addEventListener("click", function () { setLang("es"); });
       document.getElementById("langEn").addEventListener("click", function () { setLang("en"); });
 
+
+      var projectionButtons = Array.from(document.querySelectorAll("[data-projection]"));
+      projectionButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          projectionButtons.forEach(function (option) {
+            var selected = option === button;
+            option.setAttribute("aria-pressed", String(selected));
+            document.getElementById(option.getAttribute("aria-controls")).hidden = !selected;
+          });
+        });
+      });
+
       /* Init */
+      renderNfc();
       goTo(0);
     </script>
 <script src="/fcf02eb2fb2224ed/img-data-1.js"></script>
@@ -1622,7 +1568,7 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
       (() => {
         const pages = Array.from(document.querySelectorAll('#deck > .slide'));
         const illustrations = [document.querySelector('.cover-img img'), ...document.querySelectorAll('.img-band img')];
-        const scenes = [0,0,3,3,0,0,3,1,2,0,0,3,0,3,1,2,0];
+        const scenes = [0,0,3,3,0,0,3,1,2,0,0,3,0,3,1,0];
         pages.forEach((page, i) => {
           const heading = page.querySelector('.chapter-head');
           if (!heading) return;
@@ -1631,13 +1577,21 @@ label.ck {border-color:#b9b9b0}label.ck.done {background:#e4efe3}
           strip.setAttribute('aria-hidden', 'true');
           const image = illustrations[scenes[i]].cloneNode(false);
           image.alt = '';
+          strip.style.setProperty('--scene-poster', 'url("' + image.src + '")');
           strip.append(image);
-          heading.prepend(strip);
+
+          const copy = document.createElement('div');
+          copy.className = 'chapter-copy';
+          const meta = document.createElement('div');
+          meta.className = 'chapter-meta';
+          meta.append(heading.querySelector('.kicker'));
+          copy.append(meta, heading.querySelector('h2'));
+          heading.append(copy, strip);
         });
         const avatar = document.querySelector('.crew-avatar');
         function placePortrait() {
           const active = document.querySelector('#deck > .slide.active');
-          active.querySelector('.cover-badges, .chapter-head').append(avatar);
+          active.querySelector('.cover-badges, .chapter-meta').append(avatar);
         }
         new MutationObserver(placePortrait).observe(document.getElementById('counter'), {childList:true});
         function markCurrentPage() {
