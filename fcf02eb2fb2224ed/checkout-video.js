@@ -9,12 +9,12 @@
   const examples = {
     qr: {
       title: "Scan the QR code",
-      description: "Open the camera, point it at the QR code, and tap the link to open the store page.",
+      description: "Open the camera, point it at the QR code, and tap the link to see the sample event sign-up form on the phone.",
       clip: "qr-checkout-demo",
     },
     nfc: {
       title: "Tap the NFC tag",
-      description: "Hold a compatible phone close to the NFC tag and tap the notification to open the same store page.",
+      description: "Hold a compatible phone close to the NFC tag and tap the notification to see the same sample sign-up form on the phone.",
       clip: "nfc-checkout-demo",
     },
   };
@@ -28,7 +28,7 @@
       description.textContent = example.description;
       error.hidden = true;
       player.poster = base + example.clip + ".jpg";
-      player.src = base + example.clip + ".mp4";
+      player.src = base + example.clip + ".mp4?v=signup";
       dialog.showModal();
       title.focus({ preventScroll: true });
       if (!reducedMotion.matches) player.play().catch(() => {});
