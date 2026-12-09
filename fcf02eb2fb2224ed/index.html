@@ -738,6 +738,7 @@ button {font-family:var(--sans);touch-action:manipulation}
 }
     </style>
     <link rel="stylesheet" href="/fcf02eb2fb2224ed/events-demo.css" />
+    <link rel="stylesheet" href="/fcf02eb2fb2224ed/checkout-video.css" />
   </head>
   <body>
     <header class="topbar">
@@ -777,16 +778,18 @@ button {font-family:var(--sans);touch-action:manipulation}
       <span class="store-name">HobbyTown Spring</span>
       <h3>Events and reviews</h3>
       <div class="checkout-options">
-        <div class="checkout-option">
+        <button class="checkout-option" type="button" data-checkout-video="qr" aria-haspopup="dialog" aria-controls="checkoutVideoDemo">
           <span class="checkout-symbol"><img class="checkout-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhAQAAAAB/n//CAAAAuUlEQVR42mP8z8DA0MjEwMDAwIBCfhQJ5WBgYj/F+YGB6W+FhwIDEwPnDAYGJoZfNxgYmJgrHzxgYPrpEi/AwMT/TPgHA8u3W/Y3GJi4psorMLAwfNr9iYHx58uUh5FMzMXvZjAwMQj1WTAwfVFmP8DAxBe3noOB5Wsq83dBJp7l6h8YmD7KyP1gYGI/e+kBA9Pfmp8SDEwMrEIPGJgYPpneYGBi7t1vwcD005i7goGF/z0Dw0lM1wIATroyO+jiVqwAAAAASUVORK5CYII=" width="92" height="92" alt="" /></span>
           <strong>QR</strong>
           <span>Scan with your camera</span>
-        </div>
-        <div class="checkout-option">
+          <span class="checkout-watch">Watch example <span aria-hidden="true">▶</span></span>
+        </button>
+        <button class="checkout-option" type="button" data-checkout-video="nfc" aria-haspopup="dialog" aria-controls="checkoutVideoDemo">
           <span class="checkout-symbol" aria-hidden="true"><span class="contactless-symbol"><i style="--arc:0"></i><i style="--arc:1"></i><i style="--arc:2"></i><i style="--arc:3"></i></span></span>
           <strong>NFC</strong>
           <span>Hold your phone here</span>
-        </div>
+          <span class="checkout-watch">Watch example <span aria-hidden="true">▶</span></span>
+        </button>
       </div>
     </div>
     <figcaption>Sample checkout sign · Demo QR</figcaption>
@@ -1015,6 +1018,23 @@ button {font-family:var(--sans);touch-action:manipulation}
       </nav>
     </dialog>
 
+    <dialog class="events-demo checkout-video" id="checkoutVideoDemo" aria-labelledby="checkoutVideoTitle">
+      <header class="events-demo-header">
+        <div>
+          <p>HobbyTown Spring</p>
+          <h2 id="checkoutVideoTitle" tabindex="-1"></h2>
+        </div>
+        <form method="dialog">
+          <button class="events-demo-close" type="submit">Close demo <span aria-hidden="true">×</span></button>
+        </form>
+      </header>
+      <div class="events-demo-main">
+        <video id="checkoutVideoPlayer" controls playsinline muted preload="none" aria-describedby="checkoutVideoDescription"></video>
+        <p id="checkoutVideoDescription"></p>
+        <p id="checkoutVideoError" role="status" hidden>The animation couldn’t load. Close the demo and try again.</p>
+      </div>
+    </dialog>
+
     <!-- Bottom presentation controls -->
     <nav class="controls" aria-label="Presentation controls">
       <div class="controls-in">
@@ -1043,7 +1063,9 @@ button {font-family:var(--sans);touch-action:manipulation}
       var btnPrev = document.getElementById("btnPrev");
       var btnNext = document.getElementById("btnNext");
       var dotsBox = document.getElementById("dots");
-      var eventsDemo = document.getElementById("eventsDemo");
+      function deckDialogIsOpen() {
+        return document.querySelector("dialog[open]") !== null;
+      }
 
       slides.forEach(function (_, i) {
         var d = document.createElement("button");
@@ -1069,15 +1091,15 @@ button {font-family:var(--sans);touch-action:manipulation}
       btnPrev.addEventListener("click", function () { goTo(current - 1); });
       btnNext.addEventListener("click", function () { goTo(current + 1); });
       document.addEventListener("keydown", function (e) {
-        if (eventsDemo.open || (e.key === " " && e.target.id === "openEventsDemo")) return;
+        if (deckDialogIsOpen() || (e.key === " " && e.target.matches?.("#openEventsDemo, [data-checkout-video]"))) return;
         if (e.key === "ArrowRight" || e.key === " ") { if (!overlay.classList.contains("open")) { e.preventDefault(); goTo(current + 1); } }
         if (e.key === "ArrowLeft") { if (!overlay.classList.contains("open")) goTo(current - 1); }
         if (e.key === "Escape") overlay.classList.remove("open");
       });
       var touchX = null;
-      document.addEventListener("touchstart", function (e) { touchX = eventsDemo.open ? null : e.changedTouches[0].clientX; }, { passive: true });
+      document.addEventListener("touchstart", function (e) { touchX = deckDialogIsOpen() ? null : e.changedTouches[0].clientX; }, { passive: true });
       document.addEventListener("touchend", function (e) {
-        if (touchX === null || eventsDemo.open) return;
+        if (touchX === null || deckDialogIsOpen()) return;
         var dx = e.changedTouches[0].clientX - touchX;
         if (Math.abs(dx) > 70 && !overlay.classList.contains("open")) goTo(current + (dx < 0 ? 1 : -1));
         touchX = null;
@@ -1588,5 +1610,6 @@ button {font-family:var(--sans);touch-action:manipulation}
 })();
 </script>
     <script src="/fcf02eb2fb2224ed/events-demo.js"></script>
+    <script src="/fcf02eb2fb2224ed/checkout-video.js"></script>
   </body>
 </html>
