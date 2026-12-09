@@ -737,6 +737,7 @@ button {font-family:var(--sans);touch-action:manipulation}
   .events-proposal p {order:1; margin-top:0}
 }
     </style>
+    <link rel="stylesheet" href="/fcf02eb2fb2224ed/events-demo.css" />
   </head>
   <body>
     <header class="topbar">
@@ -839,7 +840,11 @@ button {font-family:var(--sans);touch-action:manipulation}
         </ul>
       </div>
     </div>
-    <figcaption>App mockup · Sample events</figcaption>
+    <figcaption>
+      <button class="event-preview-launch" id="openEventsDemo" type="button" aria-haspopup="dialog" aria-controls="eventsDemo">
+        Open interactive demo <span aria-hidden="true">→</span>
+      </button>
+    </figcaption>
   </figure>
 </div><div class="grid c3"><div class="stat"><h3 class="disp">Brand and customer</h3><p class="">A carefully managed experience from search to arrival. Show the local team, how to join and what to expect in-store.</p></div><div class="stat"><h3 class="disp">Growth and community</h3><p class="">If the pilot succeeds, I will leave a reusable format for openings, releases and local activities, aligned with the Marketing and Events calendar.</p></div><div class="stat"><h3 class="disp">Technology and measurement</h3><p class="">Start with Google, the store page and the checkout workflow Operations approves. Document a process for measuring events individually.</p></div></div></section>
 <section class="slide" data-title="Spring · evaluate hours with evidence"><div class="chapter-head"><span class="kicker">Possible follow-up test</span><h2>Spring · evaluate hours with evidence</h2></div><p class="lede">Published retail hours are 10 a.m.–7 p.m. The public calendar already lists activity at 6 p.m. I would confirm how the store handles those sessions today.</p><div class="img-band"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="noche" alt="Anime illustration of customers playing cards in a hobby store at night" /></div><div class="grid c2"><div class="stat"><h3 class="disp">When I would propose it</h3><p class="">If the first pilot shows demand and the store has capacity, I would propose a limited later session with staffing and a closing time agreed in advance.</p></div><div class="stat"><h3 class="disp">How I would decide</h3><p class="">Compare attendance and incremental gross profit with additional labor and other costs. Operations and Finance would decide whether to repeat the time slot.</p></div></div><p class="src source-links"><a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Spring store hours</a> · <a href="https://www.lorepage.ink/events/play/stores/65219-hobbytown-unlimited-spring" target="_blank" rel="noopener noreferrer">Spring public calendar</a></p></section>
@@ -947,6 +952,69 @@ button {font-family:var(--sans);touch-action:manipulation}
 <section class="slide" data-title="The decision · approve 30 days in Spring"><div class="chapter-head"><span class="kicker">Gregor Silva · Starting proposal</span><h2>The decision · approve 30 days in Spring</h2></div><p class="lede">Let me take one existing event, make it easy to find and measure how many people go from seeing it to attending and, where verifiable, buying.</p><div class="grid c2"><div class="stat"><h3 class="disp">Approval</h3><p class="">One event, one location and one named store lead. Access to local channels and the agreed checkout report.</p></div><div class="stat"><h3 class="disp">My day-30 deliverable</h3><p class="">A one-page report with measured results, costs and my recommendation to repeat, adjust or expand.</p></div></div><div class="acc"><button class="acc-head" type="button" aria-expanded="false"><span>Sources and scope</span><span class="chev" aria-hidden="true">▾</span></button><div class="acc-body"><p class="">Public observations were cross-checked against listings, profiles and calendars consulted December 5–6.</p><p class="">Sales, margin, availability and attendance require company validation. Review the proposed targets after measuring the baseline.</p><p class="src source-links"><a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Spring</a> · <a href="https://www.hobbytown.com/shenandoah-tx/l202" target="_blank" rel="noopener noreferrer">Shenandoah</a> · <a href="https://www.hobbytown.com/pearland-tx/l204" target="_blank" rel="noopener noreferrer">Pearland</a> · <a href="https://www.ravensburger.us/en-US/discover/into-the-inkdark" target="_blank" rel="noopener noreferrer">Ravensburger</a></p></div></div><div class="jump-row"><button class="jump" type="button" data-goto="1">Back to the pilot</button><button class="jump" type="button" data-goto="12">See the search sample</button><button class="jump" type="button" data-goto="14">See the store profiles</button></div></section>
     </main>
 
+    <dialog class="events-demo" id="eventsDemo" aria-labelledby="eventsDemoTitle">
+      <header class="events-demo-header">
+        <div>
+          <p>HobbyTown Houston</p>
+          <h2 id="eventsDemoTitle" tabindex="-1">Events</h2>
+        </div>
+        <form method="dialog">
+          <button class="events-demo-close" type="submit">Close demo <span aria-hidden="true">×</span></button>
+        </form>
+      </header>
+
+      <div class="events-demo-main" id="eventsDemoMain">
+        <section id="eventsDemoCalendar">
+          <div class="events-demo-calendar-head">
+            <div>
+              <h3 tabindex="-1">Event calendar</h3>
+              <p>Interactive demo · Sample events</p>
+            </div>
+            <label class="events-demo-store">
+              <span>Store</span>
+              <select id="eventsDemoStore">
+                <option value="spring">Spring</option>
+                <option value="shenandoah">Shenandoah</option>
+                <option value="pearland">Pearland</option>
+              </select>
+            </label>
+          </div>
+          <div class="events-demo-week-head">
+            <strong>February 2027</strong>
+            <button class="events-demo-filter" type="button" id="eventsDemoAllDates" aria-pressed="true">All dates</button>
+          </div>
+          <div class="events-demo-days" id="eventsDemoDays" role="group" aria-label="February 8–14, 2027"></div>
+          <ul class="events-demo-list" id="eventsDemoUpcoming"></ul>
+          <p class="events-demo-empty" id="eventsDemoNoEvents" hidden>No sample events on this date. Choose another day or see all dates.</p>
+        </section>
+
+        <section id="eventsDemoSaved" hidden>
+          <h3 tabindex="-1">Saved events</h3>
+          <ul class="events-demo-list" id="eventsDemoSavedList"></ul>
+          <p class="events-demo-empty" id="eventsDemoNoSaved">No saved events yet. Open an event from the calendar to save it here.</p>
+        </section>
+
+        <section class="events-demo-detail" id="eventsDemoDetail" hidden>
+          <button class="events-demo-back" type="button" id="eventsDemoBack">← Back to calendar</button>
+          <p class="events-demo-category" id="eventsDemoCategory"></p>
+          <h3 id="eventsDemoEventTitle" tabindex="-1"></h3>
+          <dl class="events-demo-facts">
+            <div><dt>When</dt><dd id="eventsDemoWhen"></dd></div>
+            <div><dt>Where</dt><dd id="eventsDemoWhere"></dd></div>
+            <div><dt>Availability</dt><dd id="eventsDemoAvailability"></dd></div>
+          </dl>
+          <p class="events-demo-description" id="eventsDemoDescription"></p>
+          <button class="events-demo-save" type="button" id="eventsDemoSave" aria-label="Save event" aria-pressed="false">Save event</button>
+        </section>
+        <p class="events-demo-sr-only" id="eventsDemoStatus" role="status"></p>
+      </div>
+
+      <nav class="events-demo-nav" aria-label="Events demo navigation">
+        <button type="button" id="eventsDemoCalendarLink" aria-current="page">Calendar</button>
+        <button type="button" id="eventsDemoSavedLink">Saved <span id="eventsDemoSavedCount" hidden></span></button>
+      </nav>
+    </dialog>
+
     <!-- Bottom presentation controls -->
     <nav class="controls" aria-label="Presentation controls">
       <div class="controls-in">
@@ -975,6 +1043,7 @@ button {font-family:var(--sans);touch-action:manipulation}
       var btnPrev = document.getElementById("btnPrev");
       var btnNext = document.getElementById("btnNext");
       var dotsBox = document.getElementById("dots");
+      var eventsDemo = document.getElementById("eventsDemo");
 
       slides.forEach(function (_, i) {
         var d = document.createElement("button");
@@ -1000,14 +1069,15 @@ button {font-family:var(--sans);touch-action:manipulation}
       btnPrev.addEventListener("click", function () { goTo(current - 1); });
       btnNext.addEventListener("click", function () { goTo(current + 1); });
       document.addEventListener("keydown", function (e) {
+        if (eventsDemo.open || (e.key === " " && e.target.id === "openEventsDemo")) return;
         if (e.key === "ArrowRight" || e.key === " ") { if (!overlay.classList.contains("open")) { e.preventDefault(); goTo(current + 1); } }
         if (e.key === "ArrowLeft") { if (!overlay.classList.contains("open")) goTo(current - 1); }
         if (e.key === "Escape") overlay.classList.remove("open");
       });
       var touchX = null;
-      document.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      document.addEventListener("touchstart", function (e) { touchX = eventsDemo.open ? null : e.changedTouches[0].clientX; }, { passive: true });
       document.addEventListener("touchend", function (e) {
-        if (touchX === null) return;
+        if (touchX === null || eventsDemo.open) return;
         var dx = e.changedTouches[0].clientX - touchX;
         if (Math.abs(dx) > 70 && !overlay.classList.contains("open")) goTo(current + (dx < 0 ? 1 : -1));
         touchX = null;
@@ -1517,5 +1587,6 @@ button {font-family:var(--sans);touch-action:manipulation}
   document.addEventListener('visibilitychange', updateVisibility);
 })();
 </script>
+    <script src="/fcf02eb2fb2224ed/events-demo.js"></script>
   </body>
 </html>
