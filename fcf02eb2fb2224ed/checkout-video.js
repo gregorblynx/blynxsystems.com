@@ -28,7 +28,7 @@
       description.textContent = example.description;
       error.hidden = true;
       player.poster = base + example.clip + ".jpg";
-      player.src = base + example.clip + ".mp4?v=signup";
+      player.src = base + example.clip + ".mp4?v=natural";
       dialog.showModal();
       title.focus({ preventScroll: true });
       if (!reducedMotion.matches) player.play().catch(() => {});
