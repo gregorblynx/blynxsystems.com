@@ -23,7 +23,7 @@
   function showImage(play) {
     const key = opener.dataset.checkoutAnimation;
     animated = play;
-    image.src = base + key + (animated ? "-checkout-loop.webp?v=2" : "-checkout-demo.jpg?v=2");
+    image.src = base + key + (animated ? "-checkout-loop.webp?v=3" : "-checkout-demo.jpg?v=3");
     toggle.textContent = animated ? "Show still image" : "Play animation";
   }
 
