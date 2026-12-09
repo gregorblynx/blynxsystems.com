@@ -515,13 +515,6 @@ button {font-family:var(--sans);touch-action:manipulation}
   .img-band {width:min(100%,clamp(390px,calc((100svh - 465px) * 1.5),740px))}
   .img-band:has(img[data-img="lincoln"]) {width:min(100%,clamp(170px,calc((100svh - 465px) * 2 / 3),320px))}
 }
-@media(min-width:860px) {
-  .slide.nfc.active {display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.8fr);gap:0 36px}
-  .nfc .chapter-head,.nfc>.lede {grid-column:1/-1}
-  .nfc .phone {width:100%;grid-column:2;grid-row:3;align-self:start}
-  .nfc>.grid.c3 {grid-column:1;grid-row:3;grid-template-columns:1fr;margin-top:0!important}
-  .nfc .stat {display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:12px}
-}
 @media(max-width:820px) {
   .topbar-in {gap:10px}.topbar .brand {font-size:9px;padding-left:10px}
   .splash-copy {padding:25px 18px 25px 23px}
@@ -638,6 +631,102 @@ button {font-family:var(--sans);touch-action:manipulation}
   .lincoln-composition .img-band {width:min(100%,230px)}
 }
 
+
+/* Checkout sign and event calendar mockups */
+.checkout-flow {
+  display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);
+  align-items:center; gap:clamp(12px,2.4vw,28px); margin-bottom:18px;
+  padding:clamp(16px,3vw,32px);
+  border:1px solid #b5a994; border-radius:7px;
+  background:linear-gradient(180deg,#f4eddf 75%,#e4d5bb 75%,#d4c2a2);
+}
+.checkout-sign,.event-preview {min-width:0; margin:0}
+.checkout-sign {width:min(100%,380px); justify-self:center}
+.checkout-board {
+  padding:15px; border:2px solid var(--night); border-top:5px solid var(--coral);
+  border-radius:9px; background:#fffdf7;
+  box-shadow:5px 7px 0 #26324926; text-align:center;
+}
+.checkout-board h3 {font-size:clamp(21px,2.6vw,32px); color:var(--night); margin:3px 0 14px}
+.checkout-board .store-name {display:block; font:700 11px/1.3 var(--mono); color:#445169}
+.checkout-options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.checkout-option {
+  min-width:0; padding:9px 5px; border-radius:6px; border:1px solid #c8d0d7;
+  background:#edf3f5; color:var(--night); font-size:13px; line-height:1.3;
+}
+.checkout-option strong {display:block; margin:5px 0 3px; font-size:16px}
+.checkout-symbol {
+  display:grid; place-items:center; width:92px; max-width:100%; aspect-ratio:1;
+  margin:0 auto; background:#fff; border-radius:5px;
+}
+.checkout-qr {width:100%; image-rendering:pixelated; padding:4px}
+.contactless-symbol {
+  display:flex; align-items:center; gap:2px; color:var(--navy);
+  margin-inline:0 4px;
+}
+.contactless-symbol i {
+  display:block; width:10px; height:calc(16px + var(--arc) * 10px);
+  border-right:3px solid currentColor; border-radius:0 100% 100% 0;
+}
+.checkout-sign figcaption,.event-preview figcaption {
+  margin:12px 0 0; color:#455166; font-size:13px; text-align:center; line-height:1.4;
+}
+.checkout-arrow {
+  position:relative; width:26px; height:2px;
+  background:#546376; justify-self:center;
+}
+.checkout-arrow::after {
+  content:""; position:absolute; right:0; top:50%; width:8px; height:8px;
+  border:solid #546376; border-width:2px 2px 0 0;
+  transform:translateY(-50%) rotate(45deg);
+}
+.checkout-flow .phone {width:min(100%,340px); align-self:center}
+.checkout-flow .phone .sub {margin-bottom:8px}
+
+.events-proposal {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,.95fr);
+  align-items:center; gap:clamp(18px,4vw,44px); margin-bottom:18px;
+  background:linear-gradient(125deg,#fffdf7 30%,#eceff1);
+}
+.events-proposal h3 {font-size:clamp(24px,3vw,36px); color:var(--night)}
+.events-proposal p {margin:12px 0 0}
+.event-preview {width:min(100%,375px); justify-self:center}
+.event-device {
+  border:6px solid var(--night); border-radius:26px; overflow:hidden;
+  background:#f5f6f8; color:#172238; box-shadow:5px 6px 0 #33425d36;
+}
+.event-device-head {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 12px; padding:14px; background:#1e2d49; color:#fffdf7}
+.event-device-head small {display:block; color:#f8dba0; font:700 11px/1.3 var(--mono)}
+.event-device-title {display:block; margin-top:2px; font:800 24px/1.1 var(--display)}
+.event-store {border:1px solid #8693aa; border-radius:5px; padding:4px 7px; font-size:12px; font-weight:700}
+.event-agenda {padding:12px 14px 15px}
+.event-month {display:block; font-size:14px}
+.event-week {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; padding:0;
+  margin:7px 0 12px; list-style:none; text-align:center;
+}
+.event-week li {display:grid; gap:2px; padding:4px 0; border-radius:5px; background:#e4e8ee; color:#3f4c62; font-size:11px; line-height:1.2}
+.event-week b {font-size:14px}
+.event-week .has-event {background:#d1e8dc; color:#143f37}
+.event-list {display:grid; gap:7px; list-style:none; padding:0; margin:0}
+.event-list li {
+  display:grid; grid-template-columns:41px minmax(0,1fr); gap:9px; align-items:center;
+  padding:7px; border:1px solid #d8dfe8; border-radius:7px; background:#fff;
+}
+.event-list time {
+  display:grid; justify-items:center; padding:4px 0; color:#28455d; background:#e9f1f6;
+  border-radius:5px; font-size:10px; line-height:1.15;
+}
+.event-list time b {font-size:19px}
+.event-list strong,.event-list small {display:block; line-height:1.3}
+.event-list strong {font-size:14px}
+.event-list small {font-size:12px; color:#4a586e}
+@media(max-width:680px) {
+  .checkout-flow,.events-proposal {grid-template-columns:minmax(0,1fr)}
+  .checkout-arrow {transform:rotate(90deg); margin-block:10px}
+  .events-proposal > div {display:contents}
+  .events-proposal p {order:1; margin-top:0}
+}
     </style>
   </head>
   <body>
@@ -676,6 +765,27 @@ button {font-family:var(--sans);touch-action:manipulation}
 <section class="slide" data-title="Visibilidad digital primero"><div class="chapter-head"><span class="kicker">Prioridad 1</span><h2>Visibilidad digital primero</h2></div><p class="lede">La mejora empieza por el recorrido de un cliente nuevo. Esto es lo que observé y lo que haría a partir de ahí.</p><div id="probPicks" class="pick-row" role="group" aria-label="Oportunidades de visibilidad"><button class="pick" data-prob="0" aria-pressed="true" type="button">Búsquedas de cartas</button><button class="pick" data-prob="1" aria-pressed="false" type="button">Enlaces y ficha de Google</button><button class="pick" data-prob="2" aria-pressed="false" type="button">Canales sociales</button><button class="pick" data-prob="3" aria-pressed="false" type="button">Reseñas por plataforma</button><button class="pick" data-prob="4" aria-pressed="false" type="button">Horario y eventos</button></div><div id="probDetail" class="panel detail" aria-live="polite"></div><p class="src source-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=HobbyTown+7312+Louetta+Spring" target="_blank" rel="noopener noreferrer">Ficha de Spring</a> · <a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Página oficial</a> · <a href="https://www.lorepage.ink/events/play/stores/65219-hobbytown-unlimited-spring" target="_blank" rel="noopener noreferrer">Calendario de juego</a></p></section>
 <section class="slide" data-title="Cómo haría visible un evento"><div class="chapter-head"><span class="kicker">Campaña local</span><h2>Cómo haría visible un evento</h2></div><p class="lede">Trabajaría con el equipo de tienda para contar, en un video breve, qué se va a jugar y cómo puede participar alguien que llega por primera vez.</p><div class="grid c3"><div class="stat"><h3 class="disp">Antes · Una página y un video</h3><p class="">Publico fecha, lugar, precio o gratuidad, cupo y reglas. Grabo una invitación con una persona de la tienda y la adapto a los canales que ya usan.</p></div><div class="stat"><h3 class="disp">El día · Recordatorio y llegada</h3><p class="">Uso el mismo enlace en publicaciones y recordatorios. En tienda, un anfitrión registra asistentes y caja usa el identificador acordado.</p></div><div class="stat"><h3 class="disp">Después · Próxima fecha</h3><p class="">Publico un resumen con material autorizado y un enlace a la próxima fecha. Coordino con el equipo qué repetir según las preguntas y la asistencia.</p></div></div><div class="panel"><h3 class="disp">Formato que llevaría a producción</h3><p class="">«¿Primera vez? Así se juega aquí». Abriría con la mesa en acción, mostraría al anfitrión y cerraría con la fecha y cómo participar. Marketing prepara la pieza y el responsable de tienda confirma los datos.</p></div></section>
 <section class="slide nfc" data-title="QR y NFC en caja y en la mesa"><div class="chapter-head"><span class="kicker">Reseñas y regreso</span><h2>QR y NFC en caja y en la mesa</h2></div><p class="lede">Escanear el código QR o acercar un teléfono compatible a la etiqueta NFC abre la misma página móvil de la sucursal, con próximos eventos y un enlace para dejar una reseña en Google.</p>
+<div class="checkout-flow">
+  <figure class="checkout-sign">
+    <div class="checkout-board">
+      <span class="store-name">HobbyTown Spring</span>
+      <h3>Eventos y reseñas</h3>
+      <div class="checkout-options">
+        <div class="checkout-option">
+          <span class="checkout-symbol"><img class="checkout-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhAQAAAAB/n//CAAAAuUlEQVR42mP8z8DA0MjEwMDAwIBCfhQJ5WBgYj/F+YGB6W+FhwIDEwPnDAYGJoZfNxgYmJgrHzxgYPrpEi/AwMT/TPgHA8u3W/Y3GJi4psorMLAwfNr9iYHx58uUh5FMzMXvZjAwMQj1WTAwfVFmP8DAxBe3noOB5Wsq83dBJp7l6h8YmD7KyP1gYGI/e+kBA9Pfmp8SDEwMrEIPGJgYPpneYGBi7t1vwcD005i7goGF/z0Dw0lM1wIATroyO+jiVqwAAAAASUVORK5CYII=" width="92" height="92" alt="" /></span>
+          <strong>QR</strong>
+          <span>Escanea con la cámara</span>
+        </div>
+        <div class="checkout-option">
+          <span class="checkout-symbol" aria-hidden="true"><span class="contactless-symbol"><i style="--arc:0"></i><i style="--arc:1"></i><i style="--arc:2"></i><i style="--arc:3"></i></span></span>
+          <strong>NFC</strong>
+          <span>Acerca tu teléfono aquí</span>
+        </div>
+      </div>
+    </div>
+    <figcaption>Ejemplo de letrero para la caja · QR de muestra</figcaption>
+  </figure>
+  <span class="checkout-arrow" aria-hidden="true"></span>
 <div class="phone" role="group" aria-label="Demostración de la página accesible por QR y NFC">
   <div class="notch"></div><h3>HobbyTown Spring</h3>
   <p class="sub">Demostración de la página móvil</p>
@@ -683,9 +793,50 @@ button {font-family:var(--sans);touch-action:manipulation}
   <button class="phone-btn" type="button" data-nfc="resena">⭐ Compartir mi experiencia</button>
   <button class="phone-btn" type="button" data-nfc="avisos">💬 Recibir avisos</button>
   <div class="phone-screen" id="nfcScreen" aria-live="polite"></div>
-</div><div class="grid c3"><div class="stat"><h3 class="disp">Invitación abierta</h3><p class="">Ofrecer la misma opción a todos. Usar un texto neutral, sin premios ni filtros por satisfacción.</p></div><div class="stat"><h3 class="disp">Medición realista</h3><p class="">Usar enlaces identificados por canal para medir aperturas por QR y NFC y clics en la página. Comparar reseñas nuevas sin atribuir cada una a un canal.</p></div><div class="stat"><h3 class="disp">Regreso voluntario</h3><p class="">Activar avisos solo si existe un sistema aprobado de consentimiento y baja.</p></div></div><p class="src source-links"><a href="https://support.google.com/contributionpolicy/answer/7400114?LanguageId=1" target="_blank" rel="noopener noreferrer">Política de reseñas de Google</a></p></section>
+</div>
+</div>
+<div class="grid c3"><div class="stat"><h3 class="disp">Invitación abierta</h3><p class="">Ofrecer la misma opción a todos. Usar un texto neutral, sin premios ni filtros por satisfacción.</p></div><div class="stat"><h3 class="disp">Medición realista</h3><p class="">Usar enlaces identificados por canal para medir aperturas por QR y NFC y clics en la página. Comparar reseñas nuevas sin atribuir cada una a un canal.</p></div><div class="stat"><h3 class="disp">Regreso voluntario</h3><p class="">Activar avisos solo si existe un sistema aprobado de consentimiento y baja.</p></div></div><p class="src source-links"><a href="https://support.google.com/contributionpolicy/answer/7400114?LanguageId=1" target="_blank" rel="noopener noreferrer">Política de reseñas de Google</a></p></section>
 <section class="slide" data-title="Qué le entregaría a dirección"><div class="chapter-head"><span class="kicker">Medición</span><h2>Qué le entregaría a dirección</h2></div><p class="lede">Un informe de una página con los resultados por fecha, el costo de ejecución y una decisión. Los indicadores tienen una fuente y un responsable.</p><div class="grid c2"><div class="stat"><h3 class="disp">Visibilidad e intención</h3><p class="">Posición en búsquedas repetidas desde los mismos puntos y clics al enlace del evento, por canal. Marketing mantiene el registro.</p></div><div class="stat"><h3 class="disp">Registros y asistencia</h3><p class="">Registro cuando aplique, asistentes contabilizados en tienda y capacidad disponible. El anfitrión valida el conteo.</p></div><div class="stat"><h3 class="disp">Compras y margen</h3><p class="">Caja registra tickets asociados mediante un identificador aprobado. Finanzas valida ventas, margen bruto y costos incrementales si esos datos están disponibles.</p></div><div class="stat"><h3 class="disp">Reseñas y decisión</h3><p class="">Comparo reseñas nuevas de Google, aperturas por QR y NFC, y clics. Si hubo pocas sesiones o cambiaron cupo, horario o promoción, reporto la diferencia como señal inicial.</p></div></div><div class="acc open"><button class="acc-head" type="button" aria-expanded="true"><span>Cómo evitar una falsa atribución</span><span class="chev" aria-hidden="true">▾</span></button><div class="acc-body"><p class="">Comparo sesiones del mismo formato y día cuando sea posible. Anoto festivos, lanzamientos, promociones y cambios de cupo. Defino la regla de éxito al cerrar la línea base, antes de leer los resultados de la campaña.</p></div></div></section>
-<section class="slide" data-title="Cómo encaja con el rumbo 2027"><div class="chapter-head"><span class="kicker">Marca · Crecimiento · Tecnología</span><h2>Cómo encaja con el rumbo 2027</h2></div><p class="lede">Mi propuesta convierte prioridades del briefing de liderazgo en trabajo concreto para Houston.</p><div class="grid c3"><div class="stat"><h3 class="disp">Marca y cliente</h3><p class="">Una experiencia cuidada desde la búsqueda hasta la llegada. La campaña muestra al equipo local, cómo participar y qué esperar al entrar.</p></div><div class="stat"><h3 class="disp">Crecimiento y comunidad</h3><p class="">Si el piloto funciona, dejo un formato reutilizable para aperturas, lanzamientos y actividades locales, coordinado con el calendario de Marketing y Eventos.</p></div><div class="stat"><h3 class="disp">Tecnología y medición</h3><p class="">Trabajo con la ficha de Google, la página de tienda y el proceso de caja que Operaciones valide. Documentaría el camino para medir eventos por separado.</p></div></div><div class="panel"><h3 class="disp">Propuesta · App de eventos de HobbyTown</h3><p class="">Si el piloto muestra interés, propondría una app web exclusiva para eventos, con un calendario por sucursal para consultar fechas, horarios, cupos y cómo participar. Marketing publicaría los eventos tras confirmarlos con cada tienda. Los enlaces de QR y NFC podrían abrir el calendario sin instalar nada.</p></div></section>
+<section class="slide" data-title="Cómo encaja con el rumbo 2027"><div class="chapter-head"><span class="kicker">Marca · Crecimiento · Tecnología</span><h2>Cómo encaja con el rumbo 2027</h2></div><p class="lede">Mi propuesta convierte prioridades del briefing de liderazgo en trabajo concreto para Houston.</p><div class="panel events-proposal">
+  <div>
+    <h3 class="disp">Propuesta · App de eventos de HobbyTown</h3>
+    <p>Si el piloto muestra interés, propondría una app web exclusiva para eventos, con un calendario por sucursal para consultar fechas, horarios, cupos y cómo participar. Marketing publicaría los eventos tras confirmarlos con cada tienda. Los enlaces de QR y NFC podrían abrir el calendario sin instalar nada.</p>
+  </div>
+  <figure class="event-preview">
+    <div class="event-device">
+      <div class="event-device-head">
+        <div>
+          <small>HobbyTown</small>
+          <span class="event-device-title">Calendario de eventos</span>
+        </div>
+        <span class="event-store">Spring, TX</span>
+      </div>
+      <div class="event-agenda">
+        <strong class="event-month">Febrero de 2027</strong>
+        <ol class="event-week" aria-hidden="true">
+          <li><span>lun</span><b>8</b></li>
+          <li><span>mar</span><b>9</b></li>
+          <li><span>mié</span><b>10</b></li>
+          <li><span>jue</span><b>11</b></li>
+          <li><span>vie</span><b>12</b></li>
+          <li class="has-event"><span>sáb</span><b>13</b></li>
+          <li class="has-event"><span>dom</span><b>14</b></li>
+        </ol>
+        <ul class="event-list">
+          <li>
+            <time datetime="2027-02-13"><span>feb.</span><b>13</b></time>
+            <div><strong>Noche de cartas</strong><small>18:00 · 12 plazas disponibles</small></div>
+          </li>
+          <li>
+            <time datetime="2027-02-14"><span>feb.</span><b>14</b></time>
+            <div><strong>Taller de modelismo</strong><small>13:00 · 8 plazas disponibles</small></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <figcaption>Maqueta de la app · Eventos de ejemplo</figcaption>
+  </figure>
+</div><div class="grid c3"><div class="stat"><h3 class="disp">Marca y cliente</h3><p class="">Una experiencia cuidada desde la búsqueda hasta la llegada. La campaña muestra al equipo local, cómo participar y qué esperar al entrar.</p></div><div class="stat"><h3 class="disp">Crecimiento y comunidad</h3><p class="">Si el piloto funciona, dejo un formato reutilizable para aperturas, lanzamientos y actividades locales, coordinado con el calendario de Marketing y Eventos.</p></div><div class="stat"><h3 class="disp">Tecnología y medición</h3><p class="">Trabajo con la ficha de Google, la página de tienda y el proceso de caja que Operaciones valide. Documentaría el camino para medir eventos por separado.</p></div></div></section>
 <section class="slide" data-title="Spring · evaluar el horario con datos"><div class="chapter-head"><span class="kicker">Siguiente prueba posible</span><h2>Spring · evaluar el horario con datos</h2></div><p class="lede">El horario comercial publicado es 10:00–19:00. El calendario público ya anuncia actividad a las 18:00. Confirmaría cómo se atienden hoy esas sesiones con el equipo de tienda.</p><div class="img-band"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="noche" alt="Ilustración anime de una tienda de hobbies abierta de noche, con clientes jugando cartas bajo luces cálidas" /></div><div class="grid c2"><div class="stat"><h3 class="disp">Condición para proponerlo</h3><p class="">Si el primer piloto muestra demanda y la tienda tiene capacidad, presentaría una prueba acotada de una franja más tarde, con personal y hora de cierre definidos.</p></div><div class="stat"><h3 class="disp">Cómo decidiría</h3><p class="">Compararía asistencia y margen bruto incremental con personal y otros costos extra. Operaciones y Finanzas decidirían si repetir la franja.</p></div></div><p class="src source-links"><a href="https://www.hobbytown.com/spring-tx/l200" target="_blank" rel="noopener noreferrer">Horario comercial de Spring</a> · <a href="https://www.lorepage.ink/events/play/stores/65219-hobbytown-unlimited-spring" target="_blank" rel="noopener noreferrer">Calendario público de Spring</a></p></section>
 <section class="slide" data-title="Shenandoah · un lanzamiento con fecha"><div class="chapter-head"><span class="kicker">Candidato a segunda campaña</span><h2>Shenandoah · un lanzamiento con fecha</h2></div><p class="lede">Ravensburger anunció la presentación anticipada de Into the Inkdark para el 5 de febrero de 2027 y el lanzamiento general para el 12 de febrero. Un calendario público lista sesiones en Shenandoah el 5 y el 6.</p><div class="img-band" style="margin-top:20px"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="lorcana" alt="Ilustración anime de fans abriendo sobres brillantes de cartas coleccionables en una tienda de hobbies" /></div><div class="panel"><h3 class="disp">Qué haría con esa ventana</h3><p class="">Confirmaría hora, cupo, reglas y disponibilidad con el organizador antes de publicar. Prepararía un video para principiantes y un enlace único de registro o información. Si la fecha no encaja con el piloto, usaría el siguiente evento confirmado.</p></div><p class="src source-links"><a href="https://www.ravensburger.us/en-US/discover/into-the-inkdark" target="_blank" rel="noopener noreferrer">Anuncio de Ravensburger</a> · <a href="https://lorcanamap.org/shops/59769" target="_blank" rel="noopener noreferrer">Calendario de Shenandoah</a></p><div class="lorcana-zone"><div class="tcards" aria-label="Tres cartas reales de Disney Lorcana"><div class="tcard"><div class="art"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="card-maleficent" alt="Carta real de Disney Lorcana: Maleficent – Biding Her Time, de Into the Inkdark"></div><p class="nm">Maleficent – Biding Her Time</p><p class="tp">Carta real · Disney Lorcana — Into the Inkdark</p></div><div class="tcard teal"><div class="art"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="card-evil-queen" alt="Carta real de Disney Lorcana: The Evil Queen – Commanding Presence, de Into the Inkdark"></div><p class="nm">The Evil Queen – Commanding Presence</p><p class="tp">Carta real · Disney Lorcana — Into the Inkdark</p></div><div class="tcard violet"><div class="art"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="card-elsa" alt="Carta real de Disney Lorcana: Elsa – Spirit of Winter, de The First Chapter"></div><p class="nm">Elsa – Spirit of Winter</p><p class="tp">Carta real · Disney Lorcana — The First Chapter</p></div></div></div></section>
 <section class="slide" data-title="Pearland · que sea fácil encontrar el próximo evento"><div class="chapter-head"><span class="kicker">Mejora por sucursal</span><h2>Pearland · que sea fácil encontrar el próximo evento</h2></div><p class="lede">Pearland ya tiene página oficial, redes locales y actividad de juego en calendarios públicos. La oportunidad es que el cliente llegue a la próxima fecha confirmada desde esos canales.</p><div class="grid c3"><div class="stat"><h3 class="disp">Contenido local</h3><p class="">Acordaría qué persona mantiene la próxima fecha, las reglas y el enlace en la página de tienda y en las redes.</p></div><div class="stat"><h3 class="disp">Ficha de Google</h3><p class="">Maps muestra «Toy store». Revisaría si la categoría vigente refleja la actividad principal y si proceden categorías adicionales según Google.</p></div><div class="stat"><h3 class="disp">Medición de arranque</h3><p class="">Tomaría una línea base de clics al evento y de asistencia antes de fijar metas locales.</p></div></div><p class="src source-links"><a href="https://www.hobbytown.com/pearland-tx/l204" target="_blank" rel="noopener noreferrer">Página de Pearland</a> · <a href="https://www.instagram.com/hobbytownpearland/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@hobbytownpearland" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="https://lorcanamap.org/shops/60013" target="_blank" rel="noopener noreferrer">Actividad publicada de Lorcana</a> · <a href="https://support.google.com/business/answer/7249669" target="_blank" rel="noopener noreferrer">Categorías de Google</a></p></section>
@@ -1233,6 +1384,25 @@ button {font-family:var(--sans);touch-action:manipulation}
       /* ============ Traducción ES → EN (contenido estático) ============ */
       function norm(s) { return s.replace(/\s+/g, " ").trim(); }
       var I18N = {
+  "Eventos y reseñas": "Events and reviews",
+  "Escanea con la cámara": "Scan with your camera",
+  "Acerca tu teléfono aquí": "Hold your phone here",
+  "Ejemplo de letrero para la caja · QR de muestra": "Sample checkout sign · Demo QR",
+  "Calendario de eventos": "Event calendar",
+  "Febrero de 2027": "February 2027",
+  "lun": "Mon",
+  "mar": "Tue",
+  "mié": "Wed",
+  "jue": "Thu",
+  "vie": "Fri",
+  "sáb": "Sat",
+  "dom": "Sun",
+  "feb.": "Feb.",
+  "Noche de cartas": "Card game night",
+  "18:00 · 12 plazas disponibles": "6:00 p.m. · 12 spots available",
+  "Taller de modelismo": "Model building workshop",
+  "13:00 · 8 plazas disponibles": "1:00 p.m. · 8 spots available",
+  "Maqueta de la app · Eventos de ejemplo": "App mockup · Sample events",
   "Google Maps · Visibilidad a 90 días": "Google Maps · 90-day visibility",
   "Ver gráfica de Google Maps": "See the Google Maps chart",
   "Así aparecieron las tres sucursales en Google Maps el 5 de diciembre de 2026. La gráfica compara esa muestra con una meta de trabajo a 90 días.": "Here is how the three stores appeared in Google Maps on December 5, 2026. The chart compares that sample with a proposed 90-day target.",
