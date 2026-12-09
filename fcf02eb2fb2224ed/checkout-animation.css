@@ -64,3 +64,64 @@
     width: 100%;
   }
 }
+
+.phone-sms:not([hidden]) {
+  display: grid;
+  gap: 9px;
+}
+
+.sms-number-label {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.phone-sms input[type="tel"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid #85998d;
+  border-radius: 6px;
+  background: #fff;
+  color: #172138;
+  font: inherit;
+  font-size: 16px;
+}
+
+.sms-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sms-consent input {
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: #24503b;
+}
+
+.sms-submit {
+  min-height: 44px;
+  border: 1px solid #24503b;
+  border-radius: 6px;
+  background: #24503b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.sms-note,
+.sms-status {
+  margin: 0;
+  color: #3d4c64;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sms-status {
+  color: #24503b;
+  font-weight: 750;
+}
