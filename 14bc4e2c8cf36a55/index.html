@@ -129,7 +129,7 @@ a.domain{ font-size:9pt; font-weight:600; color:var(--navy); text-decoration:non
 <section class="page">
   <div class="p1-head">
     <div class="htext">
-      <div class="eyebrow">Prepared for HobbyTown — Marketing Department</div>
+      <div class="eyebrow">Professional Résumé &amp; Portfolio</div>
       <h1 class="name">JOSÉ GREGORIO SILVA</h1>
       <div class="role">Computer Systems Engineer</div>
       <div class="tagline">Digital Marketing <span class="sep">|</span> AI Solutions <span class="sep">|</span> Digital Innovation</div>
@@ -354,7 +354,7 @@ document.getElementById('dlPdf').addEventListener('click',function(){
   var bin=atob(window.RESUME_PDF_B64),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-  var a=document.createElement('a');a.href=url;a.download='Gregor_Silva_Resume.pdf';
+  var a=document.createElement('a');a.href=url;a.download='Jose_Gregorio_Silva_Resume.pdf';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},4000);
 });
