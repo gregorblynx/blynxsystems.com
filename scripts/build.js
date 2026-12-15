@@ -640,6 +640,14 @@ for (const entry of ["assets", "public", "en", "es", "demos", "blog", "free-audi
   copyRecursive(sourcePath, path.join(dist, entry));
 }
 
+
+// Private resume OG image: stored as base64 text, decoded at build time.
+const ogB64Path = path.join(root, "14bc4e2c8cf36a55", "og-image.b64.txt");
+if (fs.existsSync(ogB64Path)) {
+  const ogB64 = fs.readFileSync(ogB64Path, "utf8").replace(/\s+/g, "");
+  fs.writeFileSync(path.join(dist, "14bc4e2c8cf36a55", "og-image.jpg"), Buffer.from(ogB64, "base64"));
+}
+
 console.log("BLYNX static site build complete.");
 console.log(`Output: ${path.relative(root, dist)}`);
 console.log(`Lead endpoint: ${leadWebhookUrl ? "configured" : "MISSING"}`);
