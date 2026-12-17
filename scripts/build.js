@@ -404,7 +404,6 @@ const requiredSnippets = new Map([
     "Sin costo adicional",
     "Optimización en Google (SEO básico para que Google encuentre tu negocio)",
     "6 publicaciones para Instagram listas para publicar",
-    "6 imágenes para Instagram listas para publicar",
     "Logo básico, si aún no cuentas con uno",
     "Consíguelo aquí",
     "https://buy.stripe.com/fZu9AU3pq63o8tGaMk6Ri07",
@@ -652,6 +651,7 @@ for (const blockedPrice of ["$1,500", "$2,500", "$300", "$950", "$249", "$350", 
   assert(!offerHtml.includes(blockedPrice), `Unlisted offer must not mention ${blockedPrice}`);
 }
 assert(!/\b99\b/.test(offerHtml), "A price of 99 must not appear on the unlisted offer page");
+assert(!offerHtml.includes("6 imágenes para Instagram listas para publicar"), "The duplicate Instagram images gift must stay off the page");
 assert(!fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("portafolio-digital"), "Unlisted offer must stay out of sitemap.xml");
 assert(!fs.readFileSync(path.join(root, "robots.txt"), "utf8").includes("portafolio-digital"), "Unlisted offer is noindex via meta, not a robots.txt rule");
 for (const file of [...listHtml("en"), ...listHtml("es"), ...listHtml("services"), ...listHtml("about"), ...listHtml("contact"), ...listHtml("projects"), ...listHtml("blog"), "index.html"]) {
