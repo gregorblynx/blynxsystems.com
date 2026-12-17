@@ -83,6 +83,7 @@ const requiredFiles = [
   "terms/index.html",
   "resources/index.html",
   "portafolio-digital/index.html",
+  "en/digital-portfolio/index.html",
   "assets/portafolio-digital/laptop-simetrico.webp",
   "assets/portafolio-digital/laptop-simetrico-640.webp",
   "assets/portafolio-digital/laptop-simetrico.png",
@@ -431,7 +432,29 @@ const requiredSnippets = new Map([
     "fundador",
     "No es un cliente",
     "/assets/portafolio-digital/laptop-simetrico.webp",
-    "/assets/portafolio-digital/klinner-cleaning.webp"
+    "/assets/portafolio-digital/klinner-cleaning.webp",
+    "href=\"/en/digital-portfolio\"",
+    "hreflang=\"en\" href=\"https://www.blynxsystems.com/en/digital-portfolio\""
+  ]],
+  ["en/digital-portfolio/index.html", [
+    "noindex, nofollow",
+    "Complete Digital Portfolio",
+    "Private page",
+    "A private web page for presenting your business.",
+    "Free bonus",
+    "At no extra cost",
+    "Google optimization (basic SEO so Google can find your business)",
+    "6 Instagram posts ready to publish",
+    "Basic logo, if you don't have one yet",
+    "Examples using Klinner, the BLYNX founder's own business.",
+    "Get it here",
+    "https://buy.stripe.com/fZu9AU3pq63o8tGaMk6Ri07",
+    "target=\"_blank\"",
+    "rel=\"noopener\"",
+    "href=\"/portafolio-digital\"",
+    "href=\"/en/contact\"",
+    "Request a Quote",
+    "hreflang=\"es\" href=\"https://www.blynxsystems.com/portafolio-digital\""
   ]],
   ["assets/site.js", [
     "blog_article_view",
@@ -660,21 +683,37 @@ for (const [file, snippets] of [
   for (const snippet of snippets) assert(contents.includes(snippet), `Content quantities: missing "${snippet}" in ${file}`);
 }
 
-// Unlisted $99 offer: reachable at /portafolio-digital, absent from nav, footer, and sitemap.
-const offerHtml = fs.readFileSync(path.join(root, "portafolio-digital/index.html"), "utf8");
-for (const blockedPrice of ["$1,500", "$2,500", "$300", "$950", "$249", "$350", "$750", "$99", "pago único"]) {
-  assert(!offerHtml.includes(blockedPrice), `Unlisted offer must not mention ${blockedPrice}`);
+// Unlisted portfolio offer: Spanish and English twins, absent from nav, footer, and sitemap.
+const offerPages = ["portafolio-digital/index.html", "en/digital-portfolio/index.html"];
+for (const offerPage of offerPages) {
+  const offerHtml = fs.readFileSync(path.join(root, offerPage), "utf8");
+  for (const blockedPrice of ["$1,500", "$2,500", "$300", "$950", "$249", "$350", "$750", "$99", "pago único", "one-time payment"]) {
+    assert(!offerHtml.includes(blockedPrice), `${offerPage} must not mention ${blockedPrice}`);
+  }
+  assert(!/\b99\b/.test(offerHtml), `A price of 99 must not appear in ${offerPage}`);
+  for (const invented of ["★★", "estrellas", "reseñas", "(615)", "review"]) {
+    assert(!offerHtml.toLowerCase().includes(invented.toLowerCase()), `${offerPage} gift mockup must not invent "${invented}"`);
+  }
 }
-assert(!/\b99\b/.test(offerHtml), "A price of 99 must not appear on the unlisted offer page");
-assert(!offerHtml.includes("6 imágenes para Instagram listas para publicar"), "The duplicate Instagram images gift must stay off the page");
-for (const invented of ["★★", "estrellas", "reseñas", "(615)", "review"]) {
-  assert(!offerHtml.toLowerCase().includes(invented.toLowerCase()), `Gift mockup must not invent "${invented}"`);
+assert(!fs.readFileSync(path.join(root, "portafolio-digital/index.html"), "utf8").includes("6 imágenes para Instagram listas para publicar"), "The duplicate Instagram images gift must stay off the Spanish page");
+const sitemapXml = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+const robotsTxt = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+for (const hiddenPath of ["portafolio-digital", "digital-portfolio"]) {
+  assert(!sitemapXml.includes(hiddenPath), `Unlisted offer must stay out of sitemap.xml (${hiddenPath})`);
+  assert(!robotsTxt.includes(hiddenPath), `Unlisted offer is noindex via meta, not a robots.txt rule (${hiddenPath})`);
 }
-assert(!fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("portafolio-digital"), "Unlisted offer must stay out of sitemap.xml");
-assert(!fs.readFileSync(path.join(root, "robots.txt"), "utf8").includes("portafolio-digital"), "Unlisted offer is noindex via meta, not a robots.txt rule");
+const languageSwitchJs = fs.readFileSync(path.join(root, "assets/site.js"), "utf8");
+const switchStart = languageSwitchJs.indexOf("[data-language-switch]");
+const switchEnd = languageSwitchJs.indexOf("[data-stage-choice]");
+const switchBlock = languageSwitchJs.slice(switchStart, switchEnd);
+assert(switchStart !== -1 && switchEnd > switchStart, "Language switch handler must stay in site.js");
+assert(!switchBlock.includes("setAttribute") && !switchBlock.includes("location."), "Language switch must follow the link href and must not redirect");
+const twinPages = new Set(["en/digital-portfolio/index.html"]);
 for (const file of [...listHtml("en"), ...listHtml("es"), ...listHtml("services"), ...listHtml("about"), ...listHtml("contact"), ...listHtml("projects"), ...listHtml("blog"), "index.html"]) {
+  if (twinPages.has(file)) continue;
   const contents = fs.readFileSync(path.join(root, file), "utf8");
   assert(!contents.includes("portafolio-digital"), `Unlisted offer linked from ${file}`);
+  assert(!contents.includes("digital-portfolio"), `English portfolio linked from ${file}`);
 }
 
 fs.rmSync(dist, { recursive: true, force: true });
