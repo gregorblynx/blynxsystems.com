@@ -81,7 +81,21 @@ const requiredFiles = [
   "contact/index.html",
   "privacy/index.html",
   "terms/index.html",
-  "resources/index.html"
+  "resources/index.html",
+  "portafolio-digital/index.html",
+  "assets/portafolio-digital/laptop-simetrico.webp",
+  "assets/portafolio-digital/laptop-simetrico-640.webp",
+  "assets/portafolio-digital/laptop-simetrico.png",
+  "assets/portafolio-digital/klinner-cleaning.webp",
+  "assets/portafolio-digital/klinner-cleaning.jpg",
+  "assets/portafolio-digital/klinner-logo.webp",
+  "assets/portafolio-digital/klinner-logo-mark.webp",
+  "assets/portafolio-digital/klinner-ig-1.webp",
+  "assets/portafolio-digital/klinner-ig-2.webp",
+  "assets/portafolio-digital/klinner-ig-3.webp",
+  "assets/portafolio-digital/klinner-ig-4.webp",
+  "assets/portafolio-digital/klinner-ig-5.webp",
+  "assets/portafolio-digital/klinner-ig-6.webp"
 ];
 
 const requiredSnippets = new Map([
@@ -390,6 +404,35 @@ const requiredSnippets = new Map([
     "/es/blog</loc>",
     "/es/blog/que-es-un-sistema-de-captacion-local</loc>"
   ]],
+  ["portafolio-digital/index.html", [
+    "noindex, nofollow",
+    "Portafolio Digital Completo",
+    "Una página web privada para presentar tu negocio.",
+    "De regalo",
+    "Sin costo adicional",
+    "Optimización en Google (SEO básico para que Google encuentre tu negocio)",
+    "6 publicaciones para Instagram listas para publicar",
+    "Logo básico, si aún no cuentas con uno",
+    "Ejemplos con Klinner, el negocio del fundador de BLYNX.",
+    "Servicio de limpieza",
+    "Cómo llegar",
+    "Sitio web",
+    "Llamar",
+    "@klinnercleaning",
+    "klinnercleaning",
+    "Consíguelo aquí",
+    "https://buy.stripe.com/fZu9AU3pq63o8tGaMk6Ri07",
+    "target=\"_blank\"",
+    "rel=\"noopener\"",
+    "Klinner Cleaning &amp; Maintenance",
+    "https://klinnercleaning.com/portfolio-price/",
+    "Ver el portafolio de Klinner",
+    "portafolio digital",
+    "fundador",
+    "No es un cliente",
+    "/assets/portafolio-digital/laptop-simetrico.webp",
+    "/assets/portafolio-digital/klinner-cleaning.webp"
+  ]],
   ["assets/site.js", [
     "blog_article_view",
     "blog_cta_click",
@@ -617,6 +660,23 @@ for (const [file, snippets] of [
   for (const snippet of snippets) assert(contents.includes(snippet), `Content quantities: missing "${snippet}" in ${file}`);
 }
 
+// Unlisted $99 offer: reachable at /portafolio-digital, absent from nav, footer, and sitemap.
+const offerHtml = fs.readFileSync(path.join(root, "portafolio-digital/index.html"), "utf8");
+for (const blockedPrice of ["$1,500", "$2,500", "$300", "$950", "$249", "$350", "$750", "$99", "pago único"]) {
+  assert(!offerHtml.includes(blockedPrice), `Unlisted offer must not mention ${blockedPrice}`);
+}
+assert(!/\b99\b/.test(offerHtml), "A price of 99 must not appear on the unlisted offer page");
+assert(!offerHtml.includes("6 imágenes para Instagram listas para publicar"), "The duplicate Instagram images gift must stay off the page");
+for (const invented of ["★★", "estrellas", "reseñas", "(615)", "review"]) {
+  assert(!offerHtml.toLowerCase().includes(invented.toLowerCase()), `Gift mockup must not invent "${invented}"`);
+}
+assert(!fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("portafolio-digital"), "Unlisted offer must stay out of sitemap.xml");
+assert(!fs.readFileSync(path.join(root, "robots.txt"), "utf8").includes("portafolio-digital"), "Unlisted offer is noindex via meta, not a robots.txt rule");
+for (const file of [...listHtml("en"), ...listHtml("es"), ...listHtml("services"), ...listHtml("about"), ...listHtml("contact"), ...listHtml("projects"), ...listHtml("blog"), "index.html"]) {
+  const contents = fs.readFileSync(path.join(root, file), "utf8");
+  assert(!contents.includes("portafolio-digital"), `Unlisted offer linked from ${file}`);
+}
+
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
@@ -634,7 +694,7 @@ function copyRecursive(source, target) {
   fs.copyFileSync(source, target);
 }
 
-for (const entry of ["assets", "public", "en", "es", "demos", "blog", "free-audit", "services", "about", "contact", "privacy", "terms", "resources", "fcf02eb2fb2224ed", "14bc4e2c8cf36a55", "index.html", "404.html", "CNAME", "package.json", "robots.txt", "sitemap.xml"]) {
+for (const entry of ["assets", "public", "en", "es", "demos", "blog", "free-audit", "services", "about", "contact", "privacy", "terms", "resources", "portafolio-digital", "fcf02eb2fb2224ed", "14bc4e2c8cf36a55", "index.html", "404.html", "CNAME", "package.json", "robots.txt", "sitemap.xml"]) {
   const sourcePath = path.join(root, entry);
   if (!fs.existsSync(sourcePath)) continue;
   copyRecursive(sourcePath, path.join(dist, entry));

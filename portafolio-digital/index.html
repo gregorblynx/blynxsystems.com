@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portafolio Digital Completo | BLYNX Systems</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Página web privada para presentar tu negocio: quién eres, tus servicios y cómo pueden contactarte.">
+    <link rel="canonical" href="https://www.blynxsystems.com/portafolio-digital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BLYNX Systems">
+    <meta property="og:title" content="Portafolio Digital Completo">
+    <meta property="og:description" content="Página web privada para presentar tu negocio: quién eres, tus servicios y cómo pueden contactarte.">
+    <meta property="og:url" content="https://www.blynxsystems.com/portafolio-digital">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://www.blynxsystems.com/assets/portafolio-digital/laptop-simetrico.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="Laptop con un sitio de ejemplo de BLYNX y un teléfono con una publicación de Instagram de ejemplo.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portafolio Digital Completo">
+    <meta name="twitter:description" content="Página web privada para presentar tu negocio: quién eres, tus servicios y cómo pueden contactarte.">
+    <meta name="twitter:image" content="https://www.blynxsystems.com/assets/portafolio-digital/laptop-simetrico.png">
+    <meta name="twitter:image:alt" content="Laptop con un sitio de ejemplo de BLYNX y un teléfono con una publicación de Instagram de ejemplo.">
+    <script>window.BLYNX_CONFIG={leadWebhookUrl:"",ga4MeasurementId:""};</script>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <style>
+      .portafolio-product {
+        margin: 0;
+      }
+
+      .portafolio-product img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f3eee6;
+        box-shadow: var(--shadow);
+      }
+
+      .ejemplo-card {
+        max-width: 860px;
+        margin-inline: auto;
+      }
+
+      .regalo-grid {
+        align-items: stretch;
+      }
+
+      .regalo-visual {
+        height: 268px;
+        overflow: hidden;
+      }
+
+      .system-offer-card.regalo-item h3 {
+        margin: 0.9rem 0 0;
+        color: var(--text);
+        font-size: 1.02rem;
+        line-height: 1.35;
+      }
+
+      .ig-phone {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border: 1px solid rgba(245, 184, 73, 0.45);
+        border-radius: 18px;
+        background: #090909;
+        padding: 0.55rem 0.55rem 0.45rem;
+      }
+
+      .ig-top {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.28rem;
+        flex: 0 0 auto;
+      }
+
+      .ig-avatar {
+        width: 1.7rem;
+        height: 1.7rem;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #fff;
+      }
+
+      .ig-handle {
+        color: var(--text);
+        font-size: 0.74rem;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .ig-place,
+      .ig-bio {
+        display: block;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.64rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .ig-bio {
+        margin: 0 0 0.35rem;
+        font-weight: 500;
+      }
+
+      .ig-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        align-items: start;
+      }
+
+      .ig-tile {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-top: 100%;
+        overflow: hidden;
+        background: #161616;
+      }
+
+      .ig-tile img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      .gbp {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border-radius: 12px;
+        background: #fff;
+        color: #202124;
+        padding: 0.75rem 0.75rem 0.65rem;
+      }
+
+      .g-word {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      .g-word span:nth-child(1) { color: #4285f4; }
+      .g-word span:nth-child(2) { color: #ea4335; }
+      .g-word span:nth-child(3) { color: #fbbc05; }
+      .g-word span:nth-child(4) { color: #4285f4; }
+      .g-word span:nth-child(5) { color: #34a853; }
+      .g-word span:nth-child(6) { color: #ea4335; }
+
+      .gbp-name {
+        margin: 0.45rem 0 0;
+        color: #202124;
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .gbp-meta,
+      .gbp-site {
+        margin: 0.18rem 0 0;
+        color: #5f6368;
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+
+      .gbp-site {
+        color: #1a73e8;
+      }
+
+      .gbp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.55rem;
+      }
+
+      .gbp-actions span {
+        border-radius: 999px;
+        background: #f1f3f4;
+        padding: 0.28rem 0.55rem;
+        color: #3c4043;
+        font-size: 0.68rem;
+        font-weight: 700;
+      }
+
+      .gbp-photos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        margin-top: auto;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      .gbp-photos img {
+        display: block;
+        width: 100%;
+        height: 52px;
+        object-fit: cover;
+      }
+
+      .logo-tile {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        border-radius: 12px;
+        background: #f7f4ee;
+        padding: 0.85rem;
+      }
+
+      .logo-tile img {
+        width: min(100%, 200px);
+        height: auto;
+      }
+
+      #de-regalo .visual-caption {
+        margin-top: 1.25rem;
+      }
+
+      @media (max-width: 980px) {
+        .regalo-grid {
+          grid-template-columns: 1fr;
+          max-width: 460px;
+          margin-inline: auto;
+        }
+      }
+
+      .portafolio-offer h2 {
+        margin: 1.35rem 0 0;
+        color: var(--text);
+        font-size: clamp(1.6rem, 3vw, 2.35rem);
+        line-height: 1.08;
+      }
+
+      .ejemplo-card a.inline-link {
+        color: var(--gold-soft);
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+      }
+    </style>
+    <script src="/assets/site.js" defer></script>
+  </head>
+  <body>
+
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="site-header" aria-label="Navegación principal">
+      <div class="container header-shell">
+        <a class="brand" href="/es" aria-label="Inicio de BLYNX">
+          <span class="brand-mark" aria-hidden="true">BX</span>
+          <span class="brand-text">
+            <span class="brand-name">BLYNX</span>
+            <span class="brand-subtitle">Systems</span>
+          </span>
+        </a>
+        <nav class="site-nav" data-site-nav>
+          <a href="/es">Inicio</a>
+          <a href="/es/services#systems">Servicios</a>
+          <a href="/es#journey">Cómo Funciona</a>
+          <a href="/es/about">Nosotros</a>
+          <a href="/es/projects">Proyectos</a>
+          <a href="/es/blog">Blog</a>
+        </nav>
+        <div class="header-actions">
+
+    <div class="language-switcher" aria-label="Selector de idioma">
+      <a class="" href="/en" data-language-switch="en">EN</a>
+      <span aria-hidden="true">|</span>
+      <a class="is-active" href="/portafolio-digital" data-language-switch="es" aria-current="page">ES</a>
+    </div>
+          <a class="btn btn-primary" href="/es/contact">Solicitar una Cotización</a>
+          <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
+            <span class="menu-toggle-lines" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Página privada</p>
+              <h1>Portafolio Digital Completo</h1>
+              <p>Una página web privada para presentar tu negocio. Muestra quién eres, qué servicios ofreces y cómo pueden contactarte, reunido en un solo lugar.</p>
+              <p>La compartes con las personas que tú elijas. Quien la abre ve tu trabajo con claridad y entiende qué haces antes de escribirte.</p>
+            </div>
+            <figure class="portafolio-product">
+              <picture>
+                <source type="image/webp" srcset="/assets/portafolio-digital/laptop-simetrico-640.webp 640w, /assets/portafolio-digital/laptop-simetrico.webp 1024w" sizes="(max-width: 1100px) 100vw, 720px">
+                <img src="/assets/portafolio-digital/laptop-simetrico.png" width="1024" height="1024" alt="Laptop con un sitio de ejemplo de BLYNX y un teléfono con una publicación de Instagram de ejemplo. La imagen indica que es un ejemplo ilustrativo, no un cliente real." loading="eager" decoding="async" fetchpriority="high">
+              </picture>
+              <figcaption class="visual-caption">Imagen ilustrativa. No representa un cliente real.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="ejemplo">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Ejemplo</p>
+            <h2>Ejemplo</h2>
+            <p>Klinner Cleaning &amp; Maintenance es el negocio de limpieza del fundador de BLYNX. Esta página es un ejemplo de cómo se ve el portafolio digital. No es un cliente.</p>
+          </div>
+          <article class="project-card ejemplo-card">
+            <a class="project-shot" href="https://klinnercleaning.com/portfolio-price/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <picture>
+                <source type="image/webp" srcset="/assets/portafolio-digital/klinner-cleaning.webp">
+                <img src="/assets/portafolio-digital/klinner-cleaning.jpg" width="1200" height="750" alt="Captura real de la parte superior de Klinner Cleaning &amp; Maintenance — Portfolio, en klinnercleaning.com/portfolio-price/." decoding="async">
+              </picture>
+            </a>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-badge">Caso de Estudio del Fundador</span>
+                <span class="project-industry">Limpieza y servicios para propiedades</span>
+              </div>
+              <h3 class="project-name">Klinner Cleaning &amp; Maintenance</h3>
+              <p class="project-summary">Ejemplo de cómo se ve el portafolio digital. El negocio pertenece al fundador de BLYNX, en Nashville, Tennessee. No es un cliente de BLYNX.</p>
+              <p class="project-summary">La imagen es una captura real de la página publicada en <a class="inline-link" href="https://klinnercleaning.com/portfolio-price/" target="_blank" rel="noopener">klinnercleaning.com/portfolio-price/</a>.</p>
+              <div class="project-actions">
+                <a class="btn btn-primary" href="https://klinnercleaning.com/portfolio-price/" target="_blank" rel="noopener">Ver el portafolio de Klinner</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="de-regalo">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Sin costo adicional</p>
+            <h2>De regalo</h2>
+          </div>
+          <div class="card-grid regalo-grid">
+            <article class="system-offer-card regalo-item">
+              <div class="regalo-visual">
+                <div class="ig-phone">
+                  <div class="ig-top">
+                    <img class="ig-avatar" src="/assets/portafolio-digital/klinner-logo-mark.webp" width="64" height="64" alt="Marca K del logo real de Klinner Cleaning &amp; Maintenance.">
+                    <div>
+                      <div class="ig-handle">@klinnercleaning</div>
+                      <span class="ig-place">Nashville, Tennessee</span>
+                    </div>
+                  </div>
+                  <p class="ig-bio">Limpieza y mantenimiento de propiedades.</p>
+                  <div class="ig-grid">
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-1.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cocina con isla de mármol blanco."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-2.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio recién preparado."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-3.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cama con ropa blanca."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-4.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio con cama tapizada oscura."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-5.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: fregadero y encimera de cocina."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-6.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: habitación con literas."></div>
+                  </div>
+                </div>
+              </div>
+              <h3>6 publicaciones para Instagram listas para publicar</h3>
+            </article>
+            <article class="system-offer-card regalo-item">
+              <div class="regalo-visual">
+                <div class="gbp">
+                  <p class="g-word" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></p>
+                  <p class="gbp-name">Klinner Cleaning &amp; Maintenance</p>
+                  <p class="gbp-meta">Servicio de limpieza · Nashville, TN</p>
+                  <p class="gbp-site">klinnercleaning.com</p>
+                  <div class="gbp-actions">
+                    <span>Llamar</span>
+                    <span>Sitio web</span>
+                    <span>Cómo llegar</span>
+                  </div>
+                  <div class="gbp-photos">
+                    <img src="/assets/portafolio-digital/klinner-ig-1.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cocina.">
+                    <img src="/assets/portafolio-digital/klinner-ig-2.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio.">
+                    <img src="/assets/portafolio-digital/klinner-ig-6.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: habitación con literas.">
+                  </div>
+                </div>
+              </div>
+              <h3>Optimización en Google (SEO básico para que Google encuentre tu negocio)</h3>
+            </article>
+            <article class="system-offer-card regalo-item">
+              <div class="regalo-visual">
+                <div class="logo-tile">
+                  <img src="/assets/portafolio-digital/klinner-logo.webp" width="720" height="720" alt="Logo real de Klinner Cleaning &amp; Maintenance, con la K azul.">
+                </div>
+              </div>
+              <h3>Logo básico, si aún no cuentas con uno</h3>
+            </article>
+          </div>
+          <p class="visual-caption">Ejemplos con Klinner, el negocio del fundador de BLYNX.</p>
+        </div>
+      </section>
+
+      <section class="section section-tight" id="conseguir">
+        <div class="container">
+          <div class="cta-actions centered-actions">
+            <a class="btn btn-primary" href="https://buy.stripe.com/fZu9AU3pq63o8tGaMk6Ri07" target="_blank" rel="noopener">Consíguelo aquí</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/es" aria-label="Inicio de BLYNX">
+            <span class="brand-mark" aria-hidden="true">BX</span>
+            <span class="brand-text"><span class="brand-name">BLYNX</span><span class="brand-subtitle">Systems</span></span>
+          </a>
+          <p>Creado para el crecimiento de negocios locales.</p>
+          <span>&copy; 2026 BLYNX Systems.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/es/services">Servicios</a>
+          <a href="/es/about">Nosotros</a>
+          <a href="/es/projects">Proyectos</a>
+          <a href="/es/contact">Contacto</a>
+          <a href="/es/blog">Blog</a>
+        </div>
+        <div class="footer-links">
+          <a href="/es/privacy">Política de Privacidad</a>
+          <a href="/es/terms">Términos de Servicio</a>
+        </div>
+        <div class="footer-contact">
+          <span class="contact-line"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><a href="mailto:hello@blynxsystems.com" data-analytics-event="email_click">hello@blynxsystems.com</a></span></span>
+
+          <span class="contact-line"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Tennessee, United States</span></span>
+          <span class="contact-line"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20"/><path d="M12 2a15.3 15.3 0 0 0 0 20"/></svg></span><span>Negocios en Estados Unidos</span></span>
+
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
