@@ -417,6 +417,8 @@ const requiredSnippets = new Map([
     "Servicio de limpieza",
     "Cómo llegar",
     "Sitio web",
+    "Llamar",
+    "@klinnercleaning",
     "klinnercleaning",
     "Consíguelo aquí",
     "https://buy.stripe.com/fZu9AU3pq63o8tGaMk6Ri07",

@@ -51,33 +51,43 @@
       }
 
       .regalo-grid {
-        align-items: start;
+        align-items: stretch;
+      }
+
+      .regalo-visual {
+        height: 268px;
+        overflow: hidden;
       }
 
       .system-offer-card.regalo-item h3 {
-        margin: 1rem 0 0;
+        margin: 0.9rem 0 0;
         color: var(--text);
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         line-height: 1.35;
       }
 
       .ig-phone {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
         border: 1px solid rgba(245, 184, 73, 0.45);
-        border-radius: 22px;
+        border-radius: 18px;
         background: #090909;
-        padding: 0.75rem 0.7rem 0.7rem;
+        padding: 0.55rem 0.55rem 0.45rem;
       }
 
       .ig-top {
         display: flex;
         align-items: center;
-        gap: 0.55rem;
-        margin-bottom: 0.6rem;
+        gap: 0.45rem;
+        margin-bottom: 0.28rem;
+        flex: 0 0 auto;
       }
 
       .ig-avatar {
-        width: 2.1rem;
-        height: 2.1rem;
+        width: 1.7rem;
+        height: 1.7rem;
+        flex: 0 0 auto;
         border-radius: 50%;
         object-fit: cover;
         background: #fff;
@@ -85,89 +95,140 @@
 
       .ig-handle {
         color: var(--text);
-        font-size: 0.78rem;
+        font-size: 0.74rem;
         font-weight: 700;
-        line-height: 1.2;
+        line-height: 1.15;
       }
 
-      .ig-place {
+      .ig-place,
+      .ig-bio {
         display: block;
+        margin: 0;
         color: var(--muted);
-        font-size: 0.68rem;
+        font-size: 0.64rem;
         font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .ig-bio {
+        margin: 0 0 0.35rem;
+        font-weight: 500;
       }
 
       .ig-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 2px;
+        align-items: start;
       }
 
-      .ig-grid img {
+      .ig-tile {
+        position: relative;
         width: 100%;
-        aspect-ratio: 1;
+        height: 0;
+        padding-top: 100%;
+        overflow: hidden;
+        background: #161616;
+      }
+
+      .ig-tile img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        aspect-ratio: 1 / 1;
         object-fit: cover;
       }
 
       .gbp {
-        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
         border-radius: 12px;
-        background: #101010;
-        padding: 0.95rem 0.9rem 0.85rem;
+        background: #fff;
+        color: #202124;
+        padding: 0.75rem 0.75rem 0.65rem;
       }
 
-      .gbp-kicker {
+      .g-word {
         margin: 0;
-        color: var(--gold-soft);
-        font-size: 0.72rem;
+        font-size: 0.95rem;
         font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        letter-spacing: -0.04em;
+        line-height: 1;
       }
+
+      .g-word span:nth-child(1) { color: #4285f4; }
+      .g-word span:nth-child(2) { color: #ea4335; }
+      .g-word span:nth-child(3) { color: #fbbc05; }
+      .g-word span:nth-child(4) { color: #4285f4; }
+      .g-word span:nth-child(5) { color: #34a853; }
+      .g-word span:nth-child(6) { color: #ea4335; }
 
       .gbp-name {
-        margin: 0.4rem 0 0;
-        color: var(--text);
-        font-size: 1.02rem;
+        margin: 0.45rem 0 0;
+        color: #202124;
+        font-size: 0.98rem;
         font-weight: 700;
         line-height: 1.25;
       }
 
       .gbp-meta,
       .gbp-site {
-        margin: 0.28rem 0 0;
-        color: var(--muted);
-        font-size: 0.82rem;
-        line-height: 1.4;
+        margin: 0.18rem 0 0;
+        color: #5f6368;
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+
+      .gbp-site {
+        color: #1a73e8;
       }
 
       .gbp-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.4rem;
-        margin-top: 0.8rem;
+        gap: 0.3rem;
+        margin-top: 0.55rem;
       }
 
       .gbp-actions span {
-        border: 1px solid var(--line-strong);
         border-radius: 999px;
-        padding: 0.32rem 0.65rem;
-        color: var(--text);
-        font-size: 0.72rem;
+        background: #f1f3f4;
+        padding: 0.28rem 0.55rem;
+        color: #3c4043;
+        font-size: 0.68rem;
         font-weight: 700;
+      }
+
+      .gbp-photos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        margin-top: auto;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      .gbp-photos img {
+        display: block;
+        width: 100%;
+        height: 52px;
+        object-fit: cover;
       }
 
       .logo-tile {
         display: grid;
         place-items: center;
-        min-height: 220px;
+        height: 100%;
         border-radius: 12px;
         background: #f7f4ee;
-        padding: 1.1rem;
+        padding: 0.85rem;
       }
 
       .logo-tile img {
-        width: min(100%, 220px);
+        width: min(100%, 200px);
         height: auto;
       }
 
@@ -292,41 +353,54 @@
           </div>
           <div class="card-grid regalo-grid">
             <article class="system-offer-card regalo-item">
-              <div class="ig-phone">
-                <div class="ig-top">
-                  <img class="ig-avatar" src="/assets/portafolio-digital/klinner-logo-mark.webp" width="64" height="64" alt="Marca K del logo real de Klinner Cleaning &amp; Maintenance.">
-                  <div>
-                    <div class="ig-handle">klinnercleaning</div>
-                    <span class="ig-place">Nashville, Tennessee</span>
+              <div class="regalo-visual">
+                <div class="ig-phone">
+                  <div class="ig-top">
+                    <img class="ig-avatar" src="/assets/portafolio-digital/klinner-logo-mark.webp" width="64" height="64" alt="Marca K del logo real de Klinner Cleaning &amp; Maintenance.">
+                    <div>
+                      <div class="ig-handle">@klinnercleaning</div>
+                      <span class="ig-place">Nashville, Tennessee</span>
+                    </div>
                   </div>
-                </div>
-                <div class="ig-grid">
-                  <img src="/assets/portafolio-digital/klinner-ig-1.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cocina con isla de mármol blanco.">
-                  <img src="/assets/portafolio-digital/klinner-ig-2.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio recién preparado.">
-                  <img src="/assets/portafolio-digital/klinner-ig-3.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cama con ropa blanca.">
-                  <img src="/assets/portafolio-digital/klinner-ig-4.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio con cama tapizada oscura.">
-                  <img src="/assets/portafolio-digital/klinner-ig-5.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: fregadero y encimera de cocina.">
-                  <img src="/assets/portafolio-digital/klinner-ig-6.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: habitación con literas.">
+                  <p class="ig-bio">Limpieza y mantenimiento de propiedades.</p>
+                  <div class="ig-grid">
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-1.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cocina con isla de mármol blanco."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-2.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio recién preparado."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-3.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cama con ropa blanca."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-4.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio con cama tapizada oscura."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-5.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: fregadero y encimera de cocina."></div>
+                    <div class="ig-tile"><img src="/assets/portafolio-digital/klinner-ig-6.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: habitación con literas."></div>
+                  </div>
                 </div>
               </div>
               <h3>6 publicaciones para Instagram listas para publicar</h3>
             </article>
             <article class="system-offer-card regalo-item">
-              <div class="gbp">
-                <p class="gbp-kicker">Google</p>
-                <p class="gbp-name">Klinner Cleaning &amp; Maintenance</p>
-                <p class="gbp-meta">Servicio de limpieza · Nashville, TN</p>
-                <p class="gbp-site">klinnercleaning.com</p>
-                <div class="gbp-actions">
-                  <span>Sitio web</span>
-                  <span>Cómo llegar</span>
+              <div class="regalo-visual">
+                <div class="gbp">
+                  <p class="g-word" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></p>
+                  <p class="gbp-name">Klinner Cleaning &amp; Maintenance</p>
+                  <p class="gbp-meta">Servicio de limpieza · Nashville, TN</p>
+                  <p class="gbp-site">klinnercleaning.com</p>
+                  <div class="gbp-actions">
+                    <span>Llamar</span>
+                    <span>Sitio web</span>
+                    <span>Cómo llegar</span>
+                  </div>
+                  <div class="gbp-photos">
+                    <img src="/assets/portafolio-digital/klinner-ig-1.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: cocina.">
+                    <img src="/assets/portafolio-digital/klinner-ig-2.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: dormitorio.">
+                    <img src="/assets/portafolio-digital/klinner-ig-6.webp" width="480" height="480" alt="Foto real del portafolio de Klinner: habitación con literas.">
+                  </div>
                 </div>
               </div>
               <h3>Optimización en Google (SEO básico para que Google encuentre tu negocio)</h3>
             </article>
             <article class="system-offer-card regalo-item">
-              <div class="logo-tile">
-                <img src="/assets/portafolio-digital/klinner-logo.webp" width="720" height="720" alt="Logo real de Klinner Cleaning &amp; Maintenance, con la K azul.">
+              <div class="regalo-visual">
+                <div class="logo-tile">
+                  <img src="/assets/portafolio-digital/klinner-logo.webp" width="720" height="720" alt="Logo real de Klinner Cleaning &amp; Maintenance, con la K azul.">
+                </div>
               </div>
               <h3>Logo básico, si aún no cuentas con uno</h3>
             </article>
