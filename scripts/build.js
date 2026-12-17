@@ -87,7 +87,15 @@ const requiredFiles = [
   "assets/portafolio-digital/laptop-simetrico-640.webp",
   "assets/portafolio-digital/laptop-simetrico.png",
   "assets/portafolio-digital/klinner-cleaning.webp",
-  "assets/portafolio-digital/klinner-cleaning.jpg"
+  "assets/portafolio-digital/klinner-cleaning.jpg",
+  "assets/portafolio-digital/klinner-logo.webp",
+  "assets/portafolio-digital/klinner-logo-mark.webp",
+  "assets/portafolio-digital/klinner-ig-1.webp",
+  "assets/portafolio-digital/klinner-ig-2.webp",
+  "assets/portafolio-digital/klinner-ig-3.webp",
+  "assets/portafolio-digital/klinner-ig-4.webp",
+  "assets/portafolio-digital/klinner-ig-5.webp",
+  "assets/portafolio-digital/klinner-ig-6.webp"
 ];
 
 const requiredSnippets = new Map([
@@ -405,6 +413,11 @@ const requiredSnippets = new Map([
     "Optimización en Google (SEO básico para que Google encuentre tu negocio)",
     "6 publicaciones para Instagram listas para publicar",
     "Logo básico, si aún no cuentas con uno",
+    "Ejemplos con Klinner, el negocio del fundador de BLYNX.",
+    "Servicio de limpieza",
+    "Cómo llegar",
+    "Sitio web",
+    "klinnercleaning",
     "Consíguelo aquí",
     "https://buy.stripe.com/fZu9AU3pq63o8tGaMk6Ri07",
     "target=\"_blank\"",
@@ -652,6 +665,9 @@ for (const blockedPrice of ["$1,500", "$2,500", "$300", "$950", "$249", "$350", 
 }
 assert(!/\b99\b/.test(offerHtml), "A price of 99 must not appear on the unlisted offer page");
 assert(!offerHtml.includes("6 imágenes para Instagram listas para publicar"), "The duplicate Instagram images gift must stay off the page");
+for (const invented of ["★★", "estrellas", "reseñas", "(615)", "review"]) {
+  assert(!offerHtml.toLowerCase().includes(invented.toLowerCase()), `Gift mockup must not invent "${invented}"`);
+}
 assert(!fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("portafolio-digital"), "Unlisted offer must stay out of sitemap.xml");
 assert(!fs.readFileSync(path.join(root, "robots.txt"), "utf8").includes("portafolio-digital"), "Unlisted offer is noindex via meta, not a robots.txt rule");
 for (const file of [...listHtml("en"), ...listHtml("es"), ...listHtml("services"), ...listHtml("about"), ...listHtml("contact"), ...listHtml("projects"), ...listHtml("blog"), "index.html"]) {
